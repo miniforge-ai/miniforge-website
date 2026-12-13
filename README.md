@@ -6,20 +6,54 @@ plain HTML + one stylesheet, no framework, deployed via Cloudflare
 Workers Builds (Static Assets), so the deploy is decoupled from the
 product repos.
 
-Design: industrial. Brand palette kept from the original site
-(forge orange `#FF5E1A`, mill gray `#DAD9D9`, black/white) extended
-with steel darks. Space Grotesk display, IBM Plex Sans body, IBM
-Plex Mono for data-plate labels. Signature elements: the animated
-production-line schematic on the home page (spec in, PR out, gates
-between stations) and the engineering-drawing title block used as
-the footer.
+## What the site says
+
+The site leads with governance and security: what an agent can reach,
+what a change must pass, and what may be merged or deployed. Spec to
+pull request is the main workflow that runs under those controls, not
+the headline.
+
+`governance.html` is a register of every control. To keep it true:
+
+1. A control goes under "On the main branch" only when its pull
+   request has merged. Link that pull request.
+2. Work in review or in spec goes under "In progress".
+3. When a limit is fixed, remove it from "Known limits" in the same
+   change that adds the control.
+4. After each pass over the list, update the date and commit at the
+   top of the page.
+5. The home page repeats a few of these controls. Update both.
+
+## Design
+
+Industrial. Brand palette kept from the original site (forge orange
+`#FF5E1A`, mill gray `#DAD9D9`, black/white) extended with steel
+darks. Space Grotesk display, IBM Plex Sans body, IBM Plex Mono for
+small data. Signature elements: the checks panel on the home page
+(choose a case, see which check stops it) and the engineering-drawing
+title block used as the footer.
+
+The rules come from `miniforge-standards`:
+`foundations/ui-restraint.mdc` and `design/ux-miniforge.md`. In short:
+
+1. Forge orange fills shapes. Text, links and focus rings use
+   `--accent-text`, because forge orange on white is 3.1:1.
+2. Pass and stop have their own colors, and always come with a word
+   and a shape.
+3. Sentence case. No label above a heading unless it carries data the
+   heading does not.
+4. Nothing moves unless the visitor did something.
+
+`mule.html` shows every component. Add new ones there too.
 
 ## Layout
 
 ```
-index.html               — home: hero, pipeline schematic, principles,
-                           product line, latest posts
-miniforge.html           — product page (phases, four loops, governance)
+index.html               — home: hero, checks panel, what Miniforge
+                           governs, status, latest posts
+governance.html          — register of controls, work in progress and
+                           known limits, each with its source
+miniforge.html           — the spec to pull request workflow
 products.html            — product line: Miniforge, Fleet, Control, Minibench
 architectures/           — architecture portfolio ("drawing register")
   index.html             — register
@@ -29,8 +63,10 @@ posts/*.md               — canonical blog content (frontmatter + markdown)
 scripts/build-posts.mjs  — posts/*.md → blog/*.html + blog/index.html
 about.html               — about + contact
 404.html                 — fallback
+mule.html                — design specimen page, not linked
 style.css                — the whole design system
-assets/                  — favicon, brand banner, architecture diagram SVGs
+assets/                  — favicon, brand banner, architecture diagram
+                           SVGs, checks.js (home page checks panel)
 wrangler.toml            — Cloudflare Workers Static Assets config
 .assetsignore            — keeps sources (posts/, scripts/, node_modules)
                            out of the deployed asset set

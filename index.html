@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>miniforge.ai — an industrial software factory that fits on your desk</title>
-  <meta name="description" content="Miniforge is an autonomous software factory: write a spec, get a pull request. Local-first, governed, Apache 2.0.">
-  <meta property="og:title" content="miniforge.ai — an industrial software factory that fits on your desk">
-  <meta property="og:description" content="Write a spec. Get a pull request. Local-first, governed, Apache 2.0.">
+  <title>Miniforge — governance for AI coding agents</title>
+  <meta name="description" content="Miniforge is an open source runtime that governs AI coding agents: what they can reach, what their changes must pass, and what they are allowed to deploy.">
+  <meta property="og:title" content="Miniforge — governance for AI coding agents">
+  <meta property="og:description" content="An open source runtime that governs AI coding agents: what they can reach, what their changes must pass, and what they are allowed to deploy.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://miniforge.ai/">
   <meta property="og:image" content="https://miniforge.ai/assets/miniforge_banner.png">
@@ -28,159 +28,164 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <header class="site-header">
   <div class="frame">
     <a class="brand" href="/">
       <svg class="mark" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
         <path fill="#ff5e1a" d="M12 1.5 13.2 4 16 4.6 13.9 6.4 14.4 9.2 12 7.8 9.6 9.2 10.1 6.4 8 4.6 10.8 4Z"/>
-        <path fill="#dad9d9" d="M2.5 11h12.5c2.8 0 5.2 1 6.5 2.6-1.8.6-3.9.9-6 .9h-2v2.2c0 1.2.8 2.2 2 2.7v1.6H8v-1.6c1.2-.5 2-1.5 2-2.7v-2.2H7L5 13H2.5Z"/>
+        <path fill="currentColor" d="M2.5 11h12.5c2.8 0 5.2 1 6.5 2.6-1.8.6-3.9.9-6 .9h-2v2.2c0 1.2.8 2.2 2 2.7v1.6H8v-1.6c1.2-.5 2-1.5 2-2.7v-2.2H7L5 13H2.5Z"/>
       </svg>
       <span>miniforge<span class="tld">.ai</span></span>
     </a>
     <nav class="site-nav" aria-label="Primary">
       <a href="/miniforge">Miniforge</a>
+      <a href="/governance">Governance</a>
       <a href="/products">Products</a>
       <a href="/architectures">Architectures</a>
       <a href="/blog/">Blog</a>
       <a href="/about">About</a>
     </nav>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Switch color theme">Theme</button>
+      <button class="theme-toggle" id="theme-toggle">Theme</button>
   </div>
 </header>
 
-<main>
+<main id="main">
 
   <section class="hero">
     <div class="frame">
-      <span class="plate-label">MINIFORGE.AI <b>//</b> AUTONOMOUS SOFTWARE FACTORY</span>
-      <h1>An industrial software factory that fits <span class="hot">on your desk</span>.</h1>
-      <p class="lede">Write a spec. Get a pull request. Miniforge drives specifications through a governed pipeline — plan, implement, verify, review, release — with policy enforcement at every transition and a full evidence trail.</p>
+      <h1>Agents propose.<br><span class="hot">The runtime decides.</span></h1>
+      <p class="lede">Miniforge is an open source runtime that governs AI coding agents. It limits what each agent can reach, checks every change before it moves on, and holds a deploy until a signed grant allows it.</p>
       <div class="btn-row">
-        <a class="btn" href="https://github.com/miniforge-ai/miniforge">GitHub →</a>
-        <a class="btn ghost" href="https://github.com/miniforge-ai/miniforge/blob/main/docs/quickstart.md">Quickstart →</a>
+        <a class="btn" href="/governance">See every control</a>
+        <a class="btn ghost" href="https://github.com/miniforge-ai/miniforge">View on GitHub</a>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-label="The production line">
-    <div class="frame">
-      <div class="pipeline-wrap">
-        <svg viewBox="0 0 1280 210" role="img" aria-label="Production line: a spec enters, passes through explore, plan, implement, verify, review and release stations with a gate between each, and exits as a pull request watched by the observe loop.">
-          <line class="pl-rail" x1="100" y1="100" x2="1190" y2="100"/>
-          <path class="pl-heat" d="M100 100 H1190"/>
-
-          <g class="pl-end">
-            <rect x="10" y="72" width="90" height="56"/>
-            <text x="55" y="95" text-anchor="middle">SPEC</text>
-            <text x="55" y="113" text-anchor="middle" font-size="9">IN</text>
-          </g>
-
-          <g class="pl-station">
-            <rect x="130" y="68" width="140" height="64"/>
-            <text x="200" y="95" text-anchor="middle">EXPLORE</text>
-            <text class="sub" x="200" y="115" text-anchor="middle">CODEBASE + KB</text>
-          </g>
-          <g class="pl-station">
-            <rect x="310" y="68" width="140" height="64"/>
-            <text x="380" y="95" text-anchor="middle">PLAN</text>
-            <text class="sub" x="380" y="115" text-anchor="middle">SPEC → TASK DAG</text>
-          </g>
-          <g class="pl-station">
-            <rect x="490" y="68" width="140" height="64"/>
-            <text x="560" y="95" text-anchor="middle">IMPLEMENT</text>
-            <text class="sub" x="560" y="115" text-anchor="middle">AGENT SESSIONS</text>
-          </g>
-          <g class="pl-station">
-            <rect x="670" y="68" width="140" height="64"/>
-            <text x="740" y="95" text-anchor="middle">VERIFY</text>
-            <text class="sub" x="740" y="115" text-anchor="middle">TESTS + GATES</text>
-          </g>
-          <g class="pl-station">
-            <rect x="850" y="68" width="140" height="64"/>
-            <text x="920" y="95" text-anchor="middle">REVIEW</text>
-            <text class="sub" x="920" y="115" text-anchor="middle">DIFF VS SPEC</text>
-          </g>
-          <g class="pl-station">
-            <rect x="1030" y="68" width="140" height="64"/>
-            <text x="1100" y="95" text-anchor="middle">RELEASE</text>
-            <text class="sub" x="1100" y="115" text-anchor="middle">BRANCH → PR</text>
-          </g>
-
-          <g>
-            <rect class="pl-gate" x="280" y="90" width="20" height="20" transform="rotate(45 290 100)"/>
-            <text class="pl-gate-label" x="290" y="145" text-anchor="middle">GATE</text>
-            <rect class="pl-gate" x="460" y="90" width="20" height="20" transform="rotate(45 470 100)"/>
-            <text class="pl-gate-label" x="470" y="145" text-anchor="middle">GATE</text>
-            <rect class="pl-gate" x="640" y="90" width="20" height="20" transform="rotate(45 650 100)"/>
-            <text class="pl-gate-label" x="650" y="145" text-anchor="middle">GATE</text>
-            <rect class="pl-gate" x="820" y="90" width="20" height="20" transform="rotate(45 830 100)"/>
-            <text class="pl-gate-label" x="830" y="145" text-anchor="middle">GATE</text>
-            <rect class="pl-gate" x="1000" y="90" width="20" height="20" transform="rotate(45 1010 100)"/>
-            <text class="pl-gate-label" x="1010" y="145" text-anchor="middle">GATE</text>
-          </g>
-
-          <rect class="pl-billet" x="94" y="94" width="12" height="12"/>
-
-          <g class="pl-end">
-            <rect x="1190" y="72" width="70" height="56"/>
-            <text x="1225" y="95" text-anchor="middle">PR</text>
-            <text x="1225" y="113" text-anchor="middle" font-size="9">OUT</text>
-          </g>
-          <text class="pl-gate-label" x="1225" y="152" text-anchor="middle">OBSERVE · 72H</text>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <section class="section seamed" id="principles">
+  <section class="section seamed" id="checks">
     <div class="frame">
       <div class="section-head">
-        <span class="plate-label">OPERATING PRINCIPLES</span>
-        <h2>A factory, not a chatbot.</h2>
-        <p>Miniforge models software delivery as an industrial process. Work is tracked as first-class artifacts, decisions are recorded, and every change flows through explicit quality and safety gates.</p>
+        <h2>Four checks between an agent and your cluster</h2>
+        <p>The first two run while the change is written. Then you review and merge it. The last two run when it deploys.</p>
       </div>
-      <ul class="spec-list">
-        <li>
-          <span class="idx">01</span>
-          <span class="name">Local-first</span>
-          <span class="desc">Runs on your machine or inside your network, directly on your repositories. You control where it runs, what it can change, and how far it goes.</span>
-        </li>
-        <li>
-          <span class="idx">02</span>
-          <span class="name">Governed pipeline</span>
-          <span class="desc">No single-prompt magic. Specialized agent roles move work through plan, implement, verify, review and release — with policy enforcement at every transition.</span>
-        </li>
-        <li>
-          <span class="idx">03</span>
-          <span class="name">Evidence trail</span>
-          <span class="desc">Every decision, gate result and release is recorded and traceable. The output is real repositories and real deployments, not demos.</span>
-        </li>
-        <li>
-          <span class="idx">04</span>
-          <span class="name">Meta loop</span>
-          <span class="desc">The factory observes its own failures, reviews and corrections, and uses those signals to improve how it plans, validates and releases work.</span>
-        </li>
-      </ul>
+      <div class="checks-panel" data-checks-panel>
+        <fieldset class="cases" data-case-picker hidden>
+          <legend>Choose an example to see which check stops it</legend>
+          <label><input type="radio" name="case" value="clean" checked
+            data-result="All four checks pass. The manifests are applied, and the deploy record keeps the grant that allowed it."> A clean change</label>
+          <label><input type="radio" name="case" value="tool"
+            data-result="The call is refused before it runs, and the agent is told why. The later checks wait for a change that does not need the file. This check covers Claude Code and OpenCode sessions."> The agent opens a credential file</label>
+          <label><input type="radio" name="case" value="gates"
+            data-result="The secrets gate fails. The change goes back to the agent with the file and line, and nothing is pushed."> The change adds an API key</label>
+          <label><input type="radio" name="case" value="grant"
+            data-result="The deploy policy refuses the rendered manifests before anything is sent to the cluster. No grant is issued."> The manifest holds a password</label>
+          <label><input type="radio" name="case" value="recheck"
+            data-result="The grant is no longer valid, so the manifests are not applied. The attempt is recorded as failed."> The grant expires before the deploy</label>
+        </fieldset>
+        <ol class="checks">
+          <li class="check" data-check="tool" style="--i:0">
+            <span class="mark" aria-hidden="true"></span>
+            <h3>Tool policy</h3>
+            <p>Each agent role has a list of allowed tools. File access stays inside the task&rsquo;s worktree.</p>
+            <p class="state" data-check-state data-passed="Passed" data-stopped="Stopped here" data-not-reached="Not reached"></p>
+          </li>
+          <li class="check" data-check="gates" style="--i:1">
+            <span class="mark" aria-hidden="true"></span>
+            <h3>Gates</h3>
+            <p>Syntax, your linters, a secrets scan, your tests and the policy rules.</p>
+            <p class="state" data-check-state data-passed="Passed" data-stopped="Stopped here" data-not-reached="Not reached"></p>
+          </li>
+          <li class="check" data-check="grant" style="--i:2">
+            <span class="mark" aria-hidden="true"></span>
+            <h3>Grant</h3>
+            <p>Signed permission for one deploy of one target, good for 30 minutes.</p>
+            <p class="state" data-check-state data-passed="Passed" data-stopped="Stopped here" data-not-reached="Not reached"></p>
+          </li>
+          <li class="check" data-check="recheck" style="--i:3">
+            <span class="mark" aria-hidden="true"></span>
+            <h3>Recheck</h3>
+            <p>The grant is read again as the deploy starts. Revoked, expired or altered grants fail.</p>
+            <p class="state" data-check-state data-passed="Passed" data-stopped="Stopped here" data-not-reached="Not reached"></p>
+          </li>
+          <li class="check" data-check="deploy" style="--i:4">
+            <span class="mark" aria-hidden="true"></span>
+            <h3>Deploy</h3>
+            <p class="state" data-check-state data-passed="Runs" data-not-reached="Does not run"></p>
+          </li>
+        </ol>
+        <p class="case-result" data-case-result role="status"></p>
+      </div>
     </div>
   </section>
 
-  <section class="section seamed" id="products">
+  <section class="section seamed" id="governs">
     <div class="frame">
       <div class="section-head">
-        <span class="plate-label">PRODUCT LINE</span>
-        <h2>Built in the same forge.</h2>
+        <h2>What Miniforge governs</h2>
       </div>
-      <div class="grid cols-2">
-        <a class="cell cell-link" href="/miniforge">
-          <span class="spec">OSS · Apache 2.0</span>
-          <h3>Miniforge</h3>
-          <p>The autonomous software factory. Spec in, pull request out, governance throughout.</p>
-        </a>
-        <a class="cell cell-link" href="/products">
-          <span class="spec">Next off the line</span>
-          <h3>Fleet, Control &amp; Minibench</h3>
-          <p>Coordination for factories at scale, an operator console, and an evaluation workbench — Minibench built and awaiting its open-source release.</p>
-        </a>
+      <dl class="terms">
+        <div>
+          <dt>What runs</dt>
+          <dd>In Claude Code and OpenCode sessions, a tool is denied unless the agent&rsquo;s role lists it. A reviewer has no shell and cannot write files.</dd>
+        </div>
+        <div>
+          <dt>Under whose authority</dt>
+          <dd>An agent cannot approve its own work. The runtime issues the grant for a merge or a deploy, for one target and one use, and signs it.</dd>
+        </div>
+        <div>
+          <dt>In what isolation</dt>
+          <dd>Each task works in its own git worktree. The agent process starts without your GitHub, AWS or SSH credentials in its environment. By default it still runs as your user. Putting a container around it is in progress.</dd>
+        </div>
+        <div>
+          <dt>With what evidence</dt>
+          <dd>Phases, gate results and failures go to a per-run event record. Secrets are redacted before an event is written.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section light" id="status">
+    <div class="frame">
+      <div class="section-head">
+        <h2>What works today, and what is in progress</h2>
+        <p>The <a class="text-link" href="/governance">governance page</a> lists each control with its source and its known limits.</p>
+      </div>
+      <div class="pair">
+        <div>
+          <h3>On the main branch</h3>
+          <ul>
+            <li>Default-deny tools for each agent role, in Claude Code and OpenCode</li>
+            <li>Gates that fail when they have nothing to check</li>
+            <li>Signed grants for merges and deploys</li>
+            <li>Secrets blocked in changes and redacted from records</li>
+            <li>Pull request comments from outsiders never reach an agent</li>
+          </ul>
+        </div>
+        <div>
+          <h3>In progress</h3>
+          <ul>
+            <li>The agent itself running inside a locked-down container</li>
+            <li>An allowlist for what that container can reach on the network</li>
+            <li>A full stop that fences a run and destroys its container</li>
+            <li>An audit log that detects rewritten or missing entries</li>
+            <li>A job service with signed requests and per-tenant access</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="workflow">
+    <div class="frame">
+      <div class="section-head" style="margin-bottom:1.6rem">
+        <h2>The work it runs</h2>
+        <p>The main workflow takes a written spec to a pull request: plan, implement, verify, review, release. You review the result. The same engine runs Kubernetes deploys and data pipelines.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn ghost" href="/miniforge">See the workflow</a>
+        <a class="btn ghost" href="/products">See the other products</a>
       </div>
     </div>
   </section>
@@ -188,42 +193,40 @@
   <section class="section light" id="writing">
     <div class="frame">
       <div class="section-head">
-        <span class="plate-label on-light">FROM THE BLOG</span>
-        <h2>Industrializing software.</h2>
+        <h2>From the blog</h2>
       </div>
       <div class="post-list">
         <a class="post-row" href="/blog/orchestration-is-not-the-hard-part">
           <time datetime="2026-04-13">2026-04-13</time>
           <span class="t">Orchestration is not the hard part.</span>
-          <span class="go">READ →</span>
+          <span class="go">Read</span>
         </a>
         <a class="post-row" href="/blog/industrializing-software-ai-fourth-industrial-revolution">
           <time datetime="2025-11-19">2025-11-19</time>
           <span class="t">Industrializing Software: AI as the catalyst for a fourth industrial revolution.
             <span class="sub">Some of us will not make it to the other side. Will you?</span></span>
-          <span class="go">READ →</span>
+          <span class="go">Read</span>
         </a>
         <a class="post-row" href="/blog/hand-built-code-is-going-away">
           <time datetime="2025-10-20">2025-10-20</time>
           <span class="t">Hand built code is going away, and sooner than any of us who love that art are ready for.
             <span class="sub">Moving from a world of craft and artistry to CNC machines…</span></span>
-          <span class="go">READ →</span>
+          <span class="go">Read</span>
         </a>
       </div>
-      <p style="margin-top:1.6rem"><a class="btn ghost" href="/blog/">All posts →</a></p>
+      <p style="margin-top:1.6rem"><a class="btn ghost" href="/blog/">All posts</a></p>
     </div>
   </section>
 
-  <section class="section seamed" id="cta">
+  <section class="section seamed" id="start">
     <div class="frame">
       <div class="section-head" style="margin-bottom:1.6rem">
-        <span class="plate-label">START</span>
-        <h2>Put a spec on the line.</h2>
-        <p>Miniforge is open source and runs where your code lives.</p>
+        <h2>Read the controls in source</h2>
+        <p>Miniforge is Apache 2.0 and runs where your code lives. The code, the specs and the known gaps are all in the public repository.</p>
       </div>
       <div class="btn-row">
-        <a class="btn" href="https://github.com/miniforge-ai/miniforge">GitHub →</a>
-        <a class="btn ghost" href="/architectures">See the architecture →</a>
+        <a class="btn" href="https://github.com/miniforge-ai/miniforge">View on GitHub</a>
+        <a class="btn ghost" href="https://github.com/miniforge-ai/miniforge/blob/main/docs/quickstart.md">Read the quickstart</a>
       </div>
     </div>
   </section>
@@ -233,14 +236,15 @@
 <footer class="site-footer">
   <div class="frame">
     <div class="title-block">
-      <div class="tb-cell"><span class="k">Project</span><span class="v">miniforge.ai — industrial software factory</span></div>
-      <div class="tb-cell"><span class="k">Rev</span><span class="v">2026.07</span></div>
+      <div class="tb-cell"><span class="k">Project</span><span class="v">miniforge.ai — governance for AI coding agents</span></div>
+      <div class="tb-cell"><span class="k">Rev</span><span class="v">2026.12</span></div>
       <div class="tb-cell"><span class="k">License</span><span class="v">Apache-2.0</span></div>
       <div class="tb-cell"><span class="k">Source</span><span class="v"><a href="https://github.com/miniforge-ai/miniforge">github</a></span></div>
       <div class="tb-cell"><span class="k">Contact</span><span class="v"><a href="mailto:christopher@miniforge.ai">email</a></span></div>
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <a href="/miniforge">Miniforge</a>
+      <a href="/governance">Governance</a>
       <a href="/products">Products</a>
       <a href="/architectures">Architectures</a>
       <a href="/blog/">Blog</a>
@@ -258,7 +262,7 @@
       return document.documentElement.dataset.theme ||
         (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     }
-    function label() { btn.textContent = effective() === 'light' ? 'Dark' : 'Light'; }
+    function label() { btn.textContent = effective() === 'light' ? 'Dark theme' : 'Light theme'; }
     btn.addEventListener('click', function () {
       var next = effective() === 'light' ? 'dark' : 'light';
       document.documentElement.dataset.theme = next;
@@ -268,5 +272,6 @@
     label();
   })();
 </script>
+<script type="module" src="/assets/checks.js"></script>
 </body>
 </html>

@@ -22,9 +22,9 @@
   <style>
     .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1px; background: var(--seam); border: 1px solid var(--seam); }
     .swatch { padding: 1.1rem; min-height: 7rem; display: flex; flex-direction: column; justify-content: flex-end; }
-    .swatch .n { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; }
-    .swatch .x { font-family: var(--mono); font-size: 0.68rem; opacity: 0.7; }
-    .spec-note { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gauge); margin: 2.6rem 0 0.9rem; border-bottom: 1px solid var(--seam); padding-bottom: 0.4rem; }
+    .swatch .n { font-family: var(--mono); font-size: 0.72rem; }
+    .swatch .x { font-family: var(--mono); font-size: 0.68rem; }
+    .spec-note { font-family: var(--mono); font-size: 0.8rem; color: var(--gauge); margin: 2.6rem 0 0.9rem; border-bottom: 1px solid var(--seam); padding-bottom: 0.4rem; }
     .light .spec-note { color: var(--gauge-ink); border-color: #d2d2d0; }
     .type-row { display: grid; grid-template-columns: 11rem 1fr; gap: 1.2rem; align-items: baseline; padding: 0.7rem 0; border-bottom: 1px solid var(--seam); }
     .type-row .tag { font-family: var(--mono); font-size: 0.7rem; color: var(--gauge); }
@@ -32,44 +32,48 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <header class="site-header">
   <div class="frame">
     <a class="brand" href="/">
       <svg class="mark" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
         <path fill="#ff5e1a" d="M12 1.5 13.2 4 16 4.6 13.9 6.4 14.4 9.2 12 7.8 9.6 9.2 10.1 6.4 8 4.6 10.8 4Z"/>
-        <path fill="#dad9d9" d="M2.5 11h12.5c2.8 0 5.2 1 6.5 2.6-1.8.6-3.9.9-6 .9h-2v2.2c0 1.2.8 2.2 2 2.7v1.6H8v-1.6c1.2-.5 2-1.5 2-2.7v-2.2H7L5 13H2.5Z"/>
+        <path fill="currentColor" d="M2.5 11h12.5c2.8 0 5.2 1 6.5 2.6-1.8.6-3.9.9-6 .9h-2v2.2c0 1.2.8 2.2 2 2.7v1.6H8v-1.6c1.2-.5 2-1.5 2-2.7v-2.2H7L5 13H2.5Z"/>
       </svg>
       <span>miniforge<span class="tld">.ai</span></span>
     </a>
     <nav class="site-nav" aria-label="Primary">
       <a href="/miniforge">Miniforge</a>
+      <a href="/governance">Governance</a>
       <a href="/products">Products</a>
       <a href="/architectures">Architectures</a>
       <a href="/blog/">Blog</a>
       <a href="/about">About</a>
     </nav>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Switch color theme">Theme</button>
+      <button class="theme-toggle" id="theme-toggle">Theme</button>
   </div>
 </header>
 
-<main>
+<main id="main">
 
   <section class="hero" style="padding-bottom:1rem">
     <div class="frame">
-      <span class="plate-label">TEST MULE <b>//</b> SPECIMEN SHEET · NOT LINKED FROM NAV</span>
       <h1>Every part, <span class="hot">one bench</span>.</h1>
-      <p class="lede">The full design system on a single page: tokens, type, and every component in both dark and light finishes. If it is not on this sheet, it is not in the system.</p>
+      <p class="lede">The full design system on a single page: tokens, type, and every component in both dark and light finishes. Not linked from the navigation. If a component is not here, it is not in the system.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="frame">
 
-      <p class="spec-note">01 · PALETTE — KEPT FROM THE ORIGINAL SITE, EXTENDED INTO STEEL</p>
+      <p class="spec-note">1. Palette</p>
       <div class="swatches">
-        <div class="swatch" style="background:#ff5e1a;color:#fff"><span class="n">--forge</span><span class="x">#FF5E1A · brand orange</span></div>
-        <div class="swatch" style="background:#ff8a50;color:#131518"><span class="n">--ember</span><span class="x">#FF8A50 · hover glow</span></div>
-        <div class="swatch" style="background:#ffb347;color:#131518"><span class="n">--heat</span><span class="x">#FFB347 · billet</span></div>
+        <div class="swatch" style="background:#ff5e1a;color:#1b1d20"><span class="n">--forge</span><span class="x">#FF5E1A, fills only</span></div>
+        <div class="swatch" style="background:#ff8a50;color:#131518"><span class="n">--ember</span><span class="x">#FF8A50, button hover</span></div>
+        <div class="swatch" style="background:#b3410b;color:#fff"><span class="n">--accent-text</span><span class="x">#B3410B on light, #FF8A50 on dark</span></div>
+        <div class="swatch" style="background:#1c6b3c;color:#fff"><span class="n">--pass</span><span class="x">#1C6B3C on light, #6CC390 on dark</span></div>
+        <div class="swatch" style="background:#a81c2b;color:#fff"><span class="n">--stop</span><span class="x">#A81C2B on light, #FF8F8F on dark</span></div>
         <div class="swatch" style="background:#131518;color:#dad9d9;border:1px solid #2e343b"><span class="n">--ingot</span><span class="x">#131518 · page</span></div>
         <div class="swatch" style="background:#1c2024;color:#dad9d9"><span class="n">--steel</span><span class="x">#1C2024 · panel</span></div>
         <div class="swatch" style="background:#24292e;color:#dad9d9"><span class="n">--plate</span><span class="x">#24292E · raised</span></div>
@@ -79,64 +83,108 @@
         <div class="swatch" style="background:#9aa2ab;color:#16181b"><span class="n">--gauge</span><span class="x">#9AA2AB · secondary</span></div>
       </div>
 
-      <p class="spec-note">02 · TYPE — SPACE GROTESK / IBM PLEX SANS / IBM PLEX MONO</p>
-      <div class="type-row"><span class="tag">h1 · display 700</span><h1 style="font-size:clamp(2rem,4vw,3.2rem)">Forged, not prompted.</h1></div>
-      <div class="type-row"><span class="tag">h2 · display 700</span><h2>A factory, not a chatbot.</h2></div>
-      <div class="type-row"><span class="tag">h3 · display 500</span><h3>Generate, validate, repair</h3></div>
-      <div class="type-row"><span class="tag">lede · plex sans</span><p class="lede">Write a spec. Get a pull request. Governance throughout.</p></div>
-      <div class="type-row"><span class="tag">body · plex sans</span><p style="max-width:60ch">Miniforge models software delivery as an industrial process. Work is tracked as first-class artifacts, decisions are recorded, and every change flows through explicit gates.</p></div>
-      <div class="type-row"><span class="tag">mono label</span><span style="font-family:var(--mono);font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase">TESTS + GATES · BRANCH → PR · 72H</span></div>
+      <p class="spec-note">2. Type: Space Grotesk, IBM Plex Sans, IBM Plex Mono</p>
+      <div class="type-row"><span class="tag">h1 · display 700</span><h1 style="font-size:clamp(2rem,4vw,3.2rem)">Agents propose. The runtime decides.</h1></div>
+      <div class="type-row"><span class="tag">h2 · display 700</span><h2>What Miniforge governs</h2></div>
+      <div class="type-row"><span class="tag">h3 · display 500</span><h3>Tool policy</h3></div>
+      <div class="type-row"><span class="tag">lede · plex sans</span><p class="lede">An open source runtime that governs AI coding agents.</p></div>
+      <div class="type-row"><span class="tag">body · plex sans</span><p style="max-width:60ch">Each agent role has a list of allowed tools. File access stays inside the task&rsquo;s worktree.</p></div>
+      <div class="type-row"><span class="tag">mono label</span><span style="font-family:var(--mono);font-size:0.78rem">Not reached</span></div>
 
-      <p class="spec-note">03 · DATA-PLATE LABELS</p>
-      <p>
-        <span class="plate-label">MINIFORGE.AI <b>//</b> AUTONOMOUS SOFTWARE FACTORY</span>&nbsp;
-        <span class="plate-label">DWG A1–A3 · T1–T3</span>&nbsp;
-        <span class="plate-label">GATE RESULT <b>//</b> 404</span>
-      </p>
-
-      <p class="spec-note">04 · BUTTONS</p>
+      <p class="spec-note">3. Buttons</p>
       <div class="btn-row">
-        <a class="btn" href="#">Primary →</a>
-        <a class="btn ghost" href="#">Ghost →</a>
+        <a class="btn" href="#">Primary</a>
+        <a class="btn ghost" href="#">Ghost</a>
       </div>
 
-      <p class="spec-note">05 · CELL GRID (DARK)</p>
-      <div class="grid cols-3">
-        <div class="cell"><span class="spec">Unit 01 · Available</span><h3>Standard cell</h3><p>Body copy in a dark cell. Secondary color, 0.95rem.</p></div>
-        <a class="cell cell-link" href="#"><span class="spec">Linked</span><h3>Hover for outline</h3><p>Linked cells outline in forge orange on hover.</p></a>
-        <div class="cell"><span class="spec">In development</span><h3>Third cell</h3><p>Grid gap is a 1px seam, not a shadow.</p></div>
+      <p class="spec-note">4. Spec list: for steps that happen in order</p>
+      <ol class="spec-list">
+        <li><span class="idx">1</span><span class="name">Explore</span><span class="desc">Reads the code the spec touches.</span></li>
+        <li><span class="idx">2</span><span class="name">Plan</span><span class="desc">Splits the spec into tasks and orders them by dependency.</span></li>
+      </ol>
+
+      <p class="spec-note">5. Checks panel: choosing a case shows which check stops it</p>
+      <div class="checks-panel" data-checks-panel>
+        <fieldset class="cases" data-case-picker hidden>
+          <legend>Choose an example to see which check stops it</legend>
+          <label><input type="radio" name="case" value="clean" checked
+            data-result="All four checks pass. The manifests are applied, and the deploy record keeps the grant that allowed it."> A clean change</label>
+          <label><input type="radio" name="case" value="tool"
+            data-result="The call is refused before it runs, and the agent is told why. The later checks wait for a change that does not need the file. This check covers Claude Code and OpenCode sessions."> The agent opens a credential file</label>
+          <label><input type="radio" name="case" value="gates"
+            data-result="The secrets gate fails. The change goes back to the agent with the file and line, and nothing is pushed."> The change adds an API key</label>
+          <label><input type="radio" name="case" value="grant"
+            data-result="The deploy policy refuses the rendered manifests before anything is sent to the cluster. No grant is issued."> The manifest holds a password</label>
+          <label><input type="radio" name="case" value="recheck"
+            data-result="The grant is no longer valid, so the manifests are not applied. The attempt is recorded as failed."> The grant expires before the deploy</label>
+        </fieldset>
+        <ol class="checks">
+          <li class="check" data-check="tool" style="--i:0">
+            <span class="mark" aria-hidden="true"></span>
+            <h3>Tool policy</h3>
+            <p>Each agent role has a list of allowed tools. File access stays inside the task&rsquo;s worktree.</p>
+            <p class="state" data-check-state data-passed="Passed" data-stopped="Stopped here" data-not-reached="Not reached"></p>
+          </li>
+          <li class="check" data-check="gates" style="--i:1">
+            <span class="mark" aria-hidden="true"></span>
+            <h3>Gates</h3>
+            <p>Syntax, your linters, a secrets scan, your tests and the policy rules.</p>
+            <p class="state" data-check-state data-passed="Passed" data-stopped="Stopped here" data-not-reached="Not reached"></p>
+          </li>
+          <li class="check" data-check="grant" style="--i:2">
+            <span class="mark" aria-hidden="true"></span>
+            <h3>Grant</h3>
+            <p>Signed permission for one deploy of one target, good for 30 minutes.</p>
+            <p class="state" data-check-state data-passed="Passed" data-stopped="Stopped here" data-not-reached="Not reached"></p>
+          </li>
+          <li class="check" data-check="recheck" style="--i:3">
+            <span class="mark" aria-hidden="true"></span>
+            <h3>Recheck</h3>
+            <p>The grant is read again as the deploy starts. Revoked, expired or altered grants fail.</p>
+            <p class="state" data-check-state data-passed="Passed" data-stopped="Stopped here" data-not-reached="Not reached"></p>
+          </li>
+          <li class="check" data-check="deploy" style="--i:4">
+            <span class="mark" aria-hidden="true"></span>
+            <h3>Deploy</h3>
+            <p class="state" data-check-state data-passed="Runs" data-not-reached="Does not run"></p>
+          </li>
+        </ol>
+        <p class="case-result" data-case-result role="status"></p>
       </div>
 
-      <p class="spec-note">06 · SPEC LIST (NUMBERED PROCESS)</p>
-      <ul class="spec-list">
-        <li><span class="idx">01</span><span class="name">Explore</span><span class="desc">Scans the codebase, loads relevant files, queries the knowledge base.</span></li>
-        <li><span class="idx">02</span><span class="name">Plan</span><span class="desc">Decomposes the spec into a task DAG with dependencies.</span></li>
-      </ul>
-
-      <p class="spec-note">07 · PIPELINE SCHEMATIC (SIGNATURE, ANIMATED)</p>
-      <div class="pipeline-wrap">
-        <svg viewBox="0 0 1280 210" role="img" aria-label="Production line schematic specimen.">
-          <line class="pl-rail" x1="100" y1="100" x2="1190" y2="100"/>
-          <path class="pl-heat" d="M100 100 H1190"/>
-          <g class="pl-end"><rect x="10" y="72" width="90" height="56"/><text x="55" y="95" text-anchor="middle">SPEC</text><text x="55" y="113" text-anchor="middle" font-size="9">IN</text></g>
-          <g class="pl-station"><rect x="130" y="68" width="140" height="64"/><text x="200" y="95" text-anchor="middle">EXPLORE</text><text class="sub" x="200" y="115" text-anchor="middle">CODEBASE + KB</text></g>
-          <g class="pl-station"><rect x="310" y="68" width="140" height="64"/><text x="380" y="95" text-anchor="middle">PLAN</text><text class="sub" x="380" y="115" text-anchor="middle">SPEC → TASK DAG</text></g>
-          <g class="pl-station"><rect x="490" y="68" width="140" height="64"/><text x="560" y="95" text-anchor="middle">IMPLEMENT</text><text class="sub" x="560" y="115" text-anchor="middle">AGENT SESSIONS</text></g>
-          <g class="pl-station"><rect x="670" y="68" width="140" height="64"/><text x="740" y="95" text-anchor="middle">VERIFY</text><text class="sub" x="740" y="115" text-anchor="middle">TESTS + GATES</text></g>
-          <g class="pl-station"><rect x="850" y="68" width="140" height="64"/><text x="920" y="95" text-anchor="middle">REVIEW</text><text class="sub" x="920" y="115" text-anchor="middle">DIFF VS SPEC</text></g>
-          <g class="pl-station"><rect x="1030" y="68" width="140" height="64"/><text x="1100" y="95" text-anchor="middle">RELEASE</text><text class="sub" x="1100" y="115" text-anchor="middle">BRANCH → PR</text></g>
-          <g>
-            <rect class="pl-gate" x="280" y="90" width="20" height="20" transform="rotate(45 290 100)"/><text class="pl-gate-label" x="290" y="145" text-anchor="middle">GATE</text>
-            <rect class="pl-gate" x="460" y="90" width="20" height="20" transform="rotate(45 470 100)"/><text class="pl-gate-label" x="470" y="145" text-anchor="middle">GATE</text>
-            <rect class="pl-gate" x="640" y="90" width="20" height="20" transform="rotate(45 650 100)"/><text class="pl-gate-label" x="650" y="145" text-anchor="middle">GATE</text>
-            <rect class="pl-gate" x="820" y="90" width="20" height="20" transform="rotate(45 830 100)"/><text class="pl-gate-label" x="830" y="145" text-anchor="middle">GATE</text>
-            <rect class="pl-gate" x="1000" y="90" width="20" height="20" transform="rotate(45 1010 100)"/><text class="pl-gate-label" x="1010" y="145" text-anchor="middle">GATE</text>
-          </g>
-          <rect class="pl-billet" x="94" y="94" width="12" height="12"/>
-          <g class="pl-end"><rect x="1190" y="72" width="70" height="56"/><text x="1225" y="95" text-anchor="middle">PR</text><text x="1225" y="113" text-anchor="middle" font-size="9">OUT</text></g>
-          <text class="pl-gate-label" x="1225" y="152" text-anchor="middle">OBSERVE · 72H</text>
+      <p class="spec-note">6. Workflow schematic</p>
+      <div class="pipeline-wrap" tabindex="0" role="region" aria-label="Workflow diagram">
+        <svg viewBox="0 0 1280 170" role="img" aria-label="A spec passes through six phases: explore, plan, implement, verify, review and release. A gate follows every phase after explore. The result is a pull request.">
+          <line class="pl-rail" x1="90" y1="76" x2="1195" y2="76"/>
+          <g class="pl-end"><rect x="10" y="48" width="80" height="56"/><text x="50" y="81" text-anchor="middle">Spec</text></g>
+          <g class="pl-station"><rect x="115" y="44" width="145" height="64"/><text x="187" y="72" text-anchor="middle">Explore</text><text class="sub" x="187" y="92" text-anchor="middle">reads the code</text></g>
+          <g class="pl-station"><rect x="285" y="44" width="145" height="64"/><text x="357" y="72" text-anchor="middle">Plan</text><text class="sub" x="357" y="92" text-anchor="middle">spec to tasks</text></g>
+          <rect class="pl-gate" x="438" y="67" width="18" height="18" transform="rotate(45 447 76)"/><text class="pl-gate-label" x="447" y="132" text-anchor="middle">Gate</text>
+          <g class="pl-station"><rect x="464" y="44" width="145" height="64"/><text x="536" y="72" text-anchor="middle">Implement</text><text class="sub" x="536" y="92" text-anchor="middle">writes the change</text></g>
+          <rect class="pl-gate" x="617" y="67" width="18" height="18" transform="rotate(45 626 76)"/><text class="pl-gate-label" x="626" y="132" text-anchor="middle">Gate</text>
+          <g class="pl-station"><rect x="643" y="44" width="145" height="64"/><text x="715" y="72" text-anchor="middle">Verify</text><text class="sub" x="715" y="92" text-anchor="middle">runs your tests</text></g>
+          <rect class="pl-gate" x="796" y="67" width="18" height="18" transform="rotate(45 805 76)"/><text class="pl-gate-label" x="805" y="132" text-anchor="middle">Gate</text>
+          <g class="pl-station"><rect x="822" y="44" width="145" height="64"/><text x="894" y="72" text-anchor="middle">Review</text><text class="sub" x="894" y="92" text-anchor="middle">reads the diff</text></g>
+          <rect class="pl-gate" x="975" y="67" width="18" height="18" transform="rotate(45 984 76)"/><text class="pl-gate-label" x="984" y="132" text-anchor="middle">Gate</text>
+          <g class="pl-station"><rect x="1001" y="44" width="145" height="64"/><text x="1073" y="72" text-anchor="middle">Release</text><text class="sub" x="1073" y="92" text-anchor="middle">opens the PR</text></g>
+          <rect class="pl-gate" x="1154" y="67" width="18" height="18" transform="rotate(45 1163 76)"/><text class="pl-gate-label" x="1163" y="132" text-anchor="middle">Gate</text>
+          <g class="pl-end"><rect x="1195" y="48" width="75" height="56"/><text x="1232" y="81" text-anchor="middle">PR</text></g>
         </svg>
       </div>
+
+      <p class="spec-note">7. Terms: a name and its explanation, in no order</p>
+      <dl class="terms">
+        <div><dt>What runs</dt><dd>Tools are denied unless the agent&rsquo;s role lists them.</dd></div>
+        <div><dt>Under whose authority</dt><dd>An agent cannot approve its own work.</dd></div>
+      </dl>
+
+      <p class="spec-note">8. Register: a name, what it does, and its source or status</p>
+      <table class="register" aria-label="Register specimen">
+        <thead><tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Tools denied by default</th><td>What the control does, in one or two sentences.</td><td><a href="#">#2251</a></td></tr>
+        </tbody>
+      </table>
 
     </div>
   </section>
@@ -144,18 +192,17 @@
   <section class="section light">
     <div class="frame">
 
-      <p class="spec-note">08 · LIGHT FINISH — PLATE LABEL, CELLS, POST ROWS</p>
-      <p><span class="plate-label on-light">FROM THE BLOG</span></p>
-      <div class="grid cols-2" style="margin-bottom:2rem">
-        <div class="cell"><span class="spec">Policy gates</span><h3>Light cell</h3><p>Same anatomy, paper finish.</p></div>
-        <div class="cell"><span class="spec">Evidence</span><h3>Second cell</h3><p>Seams turn to #d2d2d0 on light.</p></div>
+      <p class="spec-note">9. Light finish: pair of lists, post rows</p>
+      <div class="pair" style="margin-bottom:2rem">
+        <div><h3>On the main branch</h3><ul><li>One line for each item</li><li>No markers, only seams</li></ul></div>
+        <div><h3>In progress</h3><ul><li>Second list of the pair</li><li>Stacks below 860px</li></ul></div>
       </div>
       <div class="post-list">
         <a class="post-row" href="#">
           <time datetime="2026-04-13">2026-04-13</time>
           <span class="t">Post row with subtitle
             <span class="sub">The teaser line sits under the title in body face.</span></span>
-          <span class="go">READ →</span>
+          <span class="go">Read</span>
         </a>
       </div>
 
@@ -164,18 +211,17 @@
 
   <section class="article-hero">
     <div class="frame">
-      <span class="plate-label">LOG ENTRY <b>//</b> SPECIMEN</span>
       <h1>Article typography, all elements.</h1>
       <p class="meta"><time datetime="2026-07-27">2026-07-27</time> · Specimen</p>
     </div>
   </section>
   <article class="article">
     <div class="frame">
-      <p>Lead paragraph at 68ch measure on paper. Body is IBM Plex Sans at 1.0625rem, line-height 1.65. Links render <a href="#">in forge orange</a>, <strong>strong is 600</strong>, <em>emphasis is italic</em>.</p>
+      <p>Lead paragraph at 68ch measure on paper. Body is IBM Plex Sans at 1.0625rem, line-height 1.65. Links use <a href="#">the accent text color</a>, <strong>strong is 600</strong>, <em>emphasis is italic</em>.</p>
       <h2>Second-level heading</h2>
       <p>Paragraph after a heading. Inline <code>code spans</code> get a light plate behind Plex Mono.</p>
       <h3>Third-level heading</h3>
-      <blockquote><p>Blockquotes carry a forge-orange rule and italic ink — used for the load-bearing claim in a post.</p></blockquote>
+      <blockquote><p>Blockquotes carry an accent rule and italic ink — used for a quoted passage.</p></blockquote>
       <ol>
         <li>Ordered lists for sequences that are real sequences.</li>
         <li>Second item with a <a href="#">link</a>.</li>
@@ -209,13 +255,14 @@
   <div class="frame">
     <div class="title-block">
       <div class="tb-cell"><span class="k">Project</span><span class="v">miniforge.ai — design mule</span></div>
-      <div class="tb-cell"><span class="k">Rev</span><span class="v">2026.07</span></div>
+      <div class="tb-cell"><span class="k">Rev</span><span class="v">2026.12</span></div>
       <div class="tb-cell"><span class="k">License</span><span class="v">Apache-2.0</span></div>
       <div class="tb-cell"><span class="k">Source</span><span class="v"><a href="https://github.com/miniforge-ai/miniforge-website">github</a></span></div>
       <div class="tb-cell"><span class="k">Contact</span><span class="v"><a href="mailto:christopher@miniforge.ai">email</a></span></div>
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <a href="/miniforge">Miniforge</a>
+      <a href="/governance">Governance</a>
       <a href="/products">Products</a>
       <a href="/architectures">Architectures</a>
       <a href="/blog/">Blog</a>
@@ -233,7 +280,7 @@
       return document.documentElement.dataset.theme ||
         (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     }
-    function label() { btn.textContent = effective() === 'light' ? 'Dark' : 'Light'; }
+    function label() { btn.textContent = effective() === 'light' ? 'Dark theme' : 'Light theme'; }
     btn.addEventListener('click', function () {
       var next = effective() === 'light' ? 'dark' : 'light';
       document.documentElement.dataset.theme = next;
@@ -243,5 +290,6 @@
     label();
   })();
 </script>
+<script type="module" src="/assets/checks.js"></script>
 </body>
 </html>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Products — miniforge.ai</title>
-  <meta name="description" content="The miniforge.ai product line: Miniforge, Fleet, Control and Minibench.">
+  <title>Products — Miniforge</title>
+  <meta name="description" content="Miniforge, the open source runtime that governs AI coding agents, and the products around it: Fleet, Control and Minibench.">
   <link rel="canonical" href="https://miniforge.ai/products">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,72 +21,61 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <header class="site-header">
   <div class="frame">
     <a class="brand" href="/">
       <svg class="mark" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
         <path fill="#ff5e1a" d="M12 1.5 13.2 4 16 4.6 13.9 6.4 14.4 9.2 12 7.8 9.6 9.2 10.1 6.4 8 4.6 10.8 4Z"/>
-        <path fill="#dad9d9" d="M2.5 11h12.5c2.8 0 5.2 1 6.5 2.6-1.8.6-3.9.9-6 .9h-2v2.2c0 1.2.8 2.2 2 2.7v1.6H8v-1.6c1.2-.5 2-1.5 2-2.7v-2.2H7L5 13H2.5Z"/>
+        <path fill="currentColor" d="M2.5 11h12.5c2.8 0 5.2 1 6.5 2.6-1.8.6-3.9.9-6 .9h-2v2.2c0 1.2.8 2.2 2 2.7v1.6H8v-1.6c1.2-.5 2-1.5 2-2.7v-2.2H7L5 13H2.5Z"/>
       </svg>
       <span>miniforge<span class="tld">.ai</span></span>
     </a>
     <nav class="site-nav" aria-label="Primary">
       <a href="/miniforge">Miniforge</a>
+      <a href="/governance">Governance</a>
       <a href="/products" aria-current="page">Products</a>
       <a href="/architectures">Architectures</a>
       <a href="/blog/">Blog</a>
       <a href="/about">About</a>
     </nav>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Switch color theme">Theme</button>
+      <button class="theme-toggle" id="theme-toggle">Theme</button>
   </div>
 </header>
 
-<main>
+<main id="main">
 
   <section class="hero">
     <div class="frame">
-      <span class="plate-label">PRODUCT LINE <b>//</b> 2026</span>
-      <h1>One forge, <span class="hot">several machines</span>.</h1>
-      <p class="lede">Miniforge is the factory. Around it: coordination for running factories at scale, an operator console, and an evaluation workbench.</p>
-    </div>
-  </section>
-
-  <section class="section seamed">
-    <div class="frame">
-      <div class="grid cols-2">
-        <a class="cell cell-link" href="/miniforge">
-          <span class="spec">Unit 01 · Available · Apache 2.0</span>
-          <h3>Miniforge</h3>
-          <p>The autonomous software factory. Write a spec, get a pull request — planned, implemented, verified, reviewed and released through a governed pipeline with a full evidence trail. Local-first: your machine, your network, your repositories.</p>
-        </a>
-        <div class="cell">
-          <span class="spec">Unit 02 · In development</span>
-          <h3>Miniforge Fleet</h3>
-          <p>Coordination and governance for factories at scale — many concurrent runs, shared policy, on-prem Kubernetes deployment shapes for organizations that run miniforge as infrastructure.</p>
-        </div>
-        <div class="cell">
-          <span class="spec">Unit 03 · In development</span>
-          <h3>Miniforge Control</h3>
-          <p>The operator console — terminal and native macOS. Watch runs move down the line, inspect gate results and evidence, and intervene when the factory asks for a human decision.</p>
-        </div>
-        <div class="cell">
-          <span class="spec">Unit 04 · Built · OSS release pending</span>
-          <h3>Minibench</h3>
-          <p>The evaluation workbench. Cross-product state validation and benchmarking — measuring how well the factory actually performs, so changes to the process are driven by evidence, not vibes.</p>
-        </div>
-      </div>
+      <h1>The runtime, and the tools around it</h1>
+      <p class="lede">Miniforge governs a single run. The other products cover many runs at once, the person watching them, and how well they perform.</p>
     </div>
   </section>
 
   <section class="section light">
     <div class="frame">
+      <table class="register" aria-label="Products">
+        <thead><tr><th scope="col">Product</th><th scope="col">What it does</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="/miniforge">Miniforge</a></th><td>The open source runtime. It limits what agents can reach, checks every change, and signs the grant for each merge or deploy. Its main workflow takes a spec to a pull request.</td><td>Open source, Apache 2.0</td></tr>
+          <tr><th scope="row">Miniforge Fleet</th><td>Shared policy and coordination for many concurrent runs, deployed on your own Kubernetes.</td><td>In development</td></tr>
+          <tr><th scope="row">Miniforge Control</th><td>The operator console, in the terminal and as a macOS app. Watch runs, read gate results, and step in when a run needs a decision.</td><td>In development</td></tr>
+          <tr><th scope="row"><a href="https://github.com/miniforge-ai/minibench">Minibench</a></th><td>An evaluation workbench. It collects validation results from different products and shows which gates are blocking.</td><td>Early, open source, Apache 2.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="frame">
       <div class="section-head" style="margin-bottom:1.6rem">
-        <span class="plate-label on-light">PROOF</span>
-        <h2>Built with itself.</h2>
-        <p>Miniforge ships changes to its own codebase through its own pipeline. The architecture portfolio documents how the machines are built.</p>
+        <h2>We run Miniforge on its own code</h2>
+        <p>The dogfooding guide shows how to run Miniforge on the Miniforge repository. The architecture drawings show how it is built and what is still missing.</p>
       </div>
       <div class="btn-row">
-        <a class="btn" href="/architectures">See the architectures →</a>
+        <a class="btn ghost" href="https://github.com/miniforge-ai/miniforge/blob/main/DOGFOODING.md">Read the dogfooding guide</a>
+        <a class="btn ghost" href="/architectures">See the architectures</a>
       </div>
     </div>
   </section>
@@ -96,14 +85,15 @@
 <footer class="site-footer">
   <div class="frame">
     <div class="title-block">
-      <div class="tb-cell"><span class="k">Project</span><span class="v">miniforge.ai — industrial software factory</span></div>
-      <div class="tb-cell"><span class="k">Rev</span><span class="v">2026.07</span></div>
+      <div class="tb-cell"><span class="k">Project</span><span class="v">miniforge.ai — governance for AI coding agents</span></div>
+      <div class="tb-cell"><span class="k">Rev</span><span class="v">2026.12</span></div>
       <div class="tb-cell"><span class="k">License</span><span class="v">Apache-2.0</span></div>
       <div class="tb-cell"><span class="k">Source</span><span class="v"><a href="https://github.com/miniforge-ai/miniforge">github</a></span></div>
       <div class="tb-cell"><span class="k">Contact</span><span class="v"><a href="mailto:christopher@miniforge.ai">email</a></span></div>
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <a href="/miniforge">Miniforge</a>
+      <a href="/governance">Governance</a>
       <a href="/products">Products</a>
       <a href="/architectures">Architectures</a>
       <a href="/blog/">Blog</a>
@@ -121,7 +111,7 @@
       return document.documentElement.dataset.theme ||
         (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     }
-    function label() { btn.textContent = effective() === 'light' ? 'Dark' : 'Light'; }
+    function label() { btn.textContent = effective() === 'light' ? 'Dark theme' : 'Light theme'; }
     btn.addEventListener('click', function () {
       var next = effective() === 'light' ? 'dark' : 'light';
       document.documentElement.dataset.theme = next;

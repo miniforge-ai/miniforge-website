@@ -199,6 +199,8 @@ h3 { font-size: 1.25rem; font-weight: 500; }
 /* ---------- buttons ---------- */
 
 .btn-row { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+.section-head:has(+ .btn-row) { margin-bottom: 1.6rem; }
+.post-list + .btn-row, .spec-list + .btn-row { margin-top: 1.6rem; }
 
 .btn {
   display: inline-block;
@@ -531,6 +533,7 @@ h3 { font-size: 1.25rem; font-weight: 500; }
 
 /* ---------- checklist / principles ---------- */
 
+.pipeline-wrap + .spec-list { margin-top: 2.5rem; }
 .spec-list { list-style: none; display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--seam); }
 .spec-list li {
   display: grid;

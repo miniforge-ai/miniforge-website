@@ -56,7 +56,9 @@ hand against a local server:
 3. Links: no broken internal links, and every external link returned 200.
 4. Checks panel: all five examples, by mouse and by keyboard, and with
    scripts off.
-5. Claims: every pull request listed as on the main branch is merged, and the
+5. Tables: read from Chrome's accessibility tree at 1280 and 390 pixels. Rows,
+   row headings and column headings are all present. Safari was not tested.
+6. Claims: every pull request listed as on the main branch is merged, and the
    ones described as open are open. Control descriptions were read against
    miniforge commit 611477651.
 

@@ -23,37 +23,41 @@ function frontmatter(src) {
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const header = `<header class="site-header">
+const header = `<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
   <div class="frame">
     <a class="brand" href="/">
       <svg class="mark" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
         <path fill="#ff5e1a" d="M12 1.5 13.2 4 16 4.6 13.9 6.4 14.4 9.2 12 7.8 9.6 9.2 10.1 6.4 8 4.6 10.8 4Z"/>
-        <path fill="#dad9d9" d="M2.5 11h12.5c2.8 0 5.2 1 6.5 2.6-1.8.6-3.9.9-6 .9h-2v2.2c0 1.2.8 2.2 2 2.7v1.6H8v-1.6c1.2-.5 2-1.5 2-2.7v-2.2H7L5 13H2.5Z"/>
+        <path fill="currentColor" d="M2.5 11h12.5c2.8 0 5.2 1 6.5 2.6-1.8.6-3.9.9-6 .9h-2v2.2c0 1.2.8 2.2 2 2.7v1.6H8v-1.6c1.2-.5 2-1.5 2-2.7v-2.2H7L5 13H2.5Z"/>
       </svg>
       <span>miniforge<span class="tld">.ai</span></span>
     </a>
     <nav class="site-nav" aria-label="Primary">
       <a href="/miniforge">Miniforge</a>
+      <a href="/governance">Governance</a>
       <a href="/products">Products</a>
       <a href="/architectures">Architectures</a>
       <a href="/blog/" aria-current="page">Blog</a>
       <a href="/about">About</a>
     </nav>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Switch color theme">Theme</button>
+      <button class="theme-toggle" id="theme-toggle">Theme</button>
   </div>
 </header>`;
 
 const footer = `<footer class="site-footer">
   <div class="frame">
     <div class="title-block">
-      <div class="tb-cell"><span class="k">Project</span><span class="v">miniforge.ai — industrial software factory</span></div>
-      <div class="tb-cell"><span class="k">Rev</span><span class="v">2026.07</span></div>
+      <div class="tb-cell"><span class="k">Project</span><span class="v">miniforge.ai — governance for AI coding agents</span></div>
+      <div class="tb-cell"><span class="k">Rev</span><span class="v">2026.12</span></div>
       <div class="tb-cell"><span class="k">License</span><span class="v">Apache-2.0</span></div>
       <div class="tb-cell"><span class="k">Source</span><span class="v"><a href="https://github.com/miniforge-ai/miniforge">github</a></span></div>
       <div class="tb-cell"><span class="k">Contact</span><span class="v"><a href="mailto:christopher@miniforge.ai">email</a></span></div>
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <a href="/miniforge">Miniforge</a>
+      <a href="/governance">Governance</a>
       <a href="/products">Products</a>
       <a href="/architectures">Architectures</a>
       <a href="/blog/">Blog</a>
@@ -71,7 +75,7 @@ const footer = `<footer class="site-footer">
       return document.documentElement.dataset.theme ||
         (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     }
-    function label() { btn.textContent = effective() === 'light' ? 'Dark' : 'Light'; }
+    function label() { btn.textContent = effective() === 'light' ? 'Dark theme' : 'Light theme'; }
     btn.addEventListener('click', function () {
       var next = effective() === 'light' ? 'dark' : 'light';
       document.documentElement.dataset.theme = next;
@@ -119,10 +123,9 @@ for (const p of posts) {
 
 ${header}
 
-<main>
+<main id="main">
   <section class="article-hero">
     <div class="frame">
-      <span class="plate-label">LOG ENTRY <b>//</b> ${p.date}</span>
       <h1>${esc(p.title)}</h1>
       <p class="meta"><time datetime="${p.date}">${p.date}</time> · Christopher Lester</p>
     </div>
@@ -148,21 +151,20 @@ const rows = posts
           <time datetime="${p.date}">${p.date}</time>
           <span class="t">${esc(p.title)}
             <span class="sub">${esc(p.description)}</span></span>
-          <span class="go">READ →</span>
+          <span class="go">Read</span>
         </a>`
   )
   .join('\n');
 
-const index = `${head('Blog — miniforge.ai', 'Writing on industrializing software: governance, autonomous delivery, and the factory that builds the factory.', 'https://miniforge.ai/blog/')}
+const index = `${head('Blog — miniforge.ai', 'Writing on agent governance, autonomous delivery, and the shift from craft to industrial process.', 'https://miniforge.ai/blog/')}
 
 ${header}
 
-<main>
+<main id="main">
   <section class="hero">
     <div class="frame">
-      <span class="plate-label">SHIP LOG</span>
-      <h1>Industrializing <span class="hot">software</span>.</h1>
-      <p class="lede">Writing on the shift from craft to industrial process — governance, autonomous delivery, and the machines that make the machines.</p>
+      <h1>Industrializing software</h1>
+      <p class="lede">Writing on agent governance, autonomous delivery, and the shift from craft to industrial process.</p>
     </div>
   </section>
   <section class="section light">
@@ -206,7 +208,7 @@ const feed = `<?xml version="1.0" encoding="UTF-8"?>
     <title>miniforge.ai — Industrializing software</title>
     <link>${SITE}/blog/</link>
     <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Writing on the shift from craft to industrial process — governance, autonomous delivery, and the machines that make the machines.</description>
+    <description>Writing on agent governance, autonomous delivery, and the shift from craft to industrial process.</description>
     <language>en</language>
     <lastBuildDate>${rfc822(posts[0].date)}</lastBuildDate>
 ${items}

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Governance — Miniforge</title>
+  <meta name="description" content="Every control Miniforge puts on AI coding agents, with the pull request that added it, what is still being built, and the known limits.">
+  <meta property="og:title" content="Governance — Miniforge">
+  <meta property="og:description" content="Every control Miniforge puts on AI coding agents, with the pull request that added it, what is still being built, and the known limits.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://miniforge.ai/governance">
+  <meta property="og:image" content="https://miniforge.ai/assets/miniforge_banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" title="miniforge.ai blog" href="https://miniforge.ai/feed.xml">
+  <link rel="canonical" href="https://miniforge.ai/governance">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    // Pre-paint: apply the saved theme before first render to avoid flash.
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="frame">
+    <a class="brand" href="/">
+      <svg class="mark" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#ff5e1a" d="M12 1.5 13.2 4 16 4.6 13.9 6.4 14.4 9.2 12 7.8 9.6 9.2 10.1 6.4 8 4.6 10.8 4Z"/>
+        <path fill="currentColor" d="M2.5 11h12.5c2.8 0 5.2 1 6.5 2.6-1.8.6-3.9.9-6 .9h-2v2.2c0 1.2.8 2.2 2 2.7v1.6H8v-1.6c1.2-.5 2-1.5 2-2.7v-2.2H7L5 13H2.5Z"/>
+      </svg>
+      <span>miniforge<span class="tld">.ai</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/miniforge">Miniforge</a>
+      <a href="/governance" aria-current="page">Governance</a>
+      <a href="/products">Products</a>
+      <a href="/architectures">Architectures</a>
+      <a href="/blog/">Blog</a>
+      <a href="/about">About</a>
+    </nav>
+      <button class="theme-toggle" id="theme-toggle">Theme</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="frame">
+      <h1>Every control, its source and its limits</h1>
+      <p class="lede">Each control below links to the pull request that added it. Work that has not merged is listed on its own, and so are the limits we know about.</p>
+      <div class="btn-row">
+        <a class="btn" href="#main-branch">On the main branch</a>
+        <a class="btn ghost" href="#in-progress">In progress</a>
+        <a class="btn ghost" href="#limits">Known limits</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light" id="main-branch">
+    <div class="frame">
+      <div class="section-head">
+        <h2>On the main branch</h2>
+        <p>Checked on <time datetime="2026-12-13">13 December 2026</time> against commit <a class="text-link" href="https://github.com/miniforge-ai/miniforge/commit/bad48b35b">bad48b35b</a>. Most of these controls are newer than the last versioned release, v2026.04.26.1. To get them, build from main.</p>
+      </div>
+      <h3 class="register-head" id="what-runs">What runs</h3>
+      <table class="register" aria-labelledby="what-runs">
+        <thead><tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Tools denied by default</th><td>Each agent role has a list of allowed tools, and everything else is refused. The reviewer has no shell and no way to write files. Covers Claude Code and OpenCode sessions.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2251">#2251</a></td></tr>
+          <tr><th scope="row">Files and credentials</th><td>File tools stay inside the task&rsquo;s worktree. Common commands that read credential files, print tokens or contact the network are refused. Covers Claude Code and OpenCode sessions.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2271">#2271</a></td></tr>
+          <tr><th scope="row">Secrets scan</th><td>Runs after every implement phase by default. A workflow can add gates, but it cannot drop this one.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2230">#2230</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2238">#2238</a></td></tr>
+          <tr><th scope="row">Your own linters</th><td>The lint gate runs the linters your repository declares in its Miniforge config.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2793">#2793</a></td></tr>
+          <tr><th scope="row">Policy rules</th><td>A shipped policy pack is checked after tests and again at review. If the model that judges a rule fails or times out, the check fails.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2249">#2249</a></td></tr>
+          <tr><th scope="row">No evidence, no pass</th><td>The test, coverage and behavior gates fail when they have nothing to check.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2247">#2247</a></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="register-head" id="authority">Under whose authority</h3>
+      <table class="register" aria-labelledby="authority">
+        <thead><tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Signed grants</th><td>A merge or a deploy needs a grant from the runtime. Each grant is signed, covers one use and cannot be passed on. An unsigned or altered grant is refused.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2269">#2269</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2270">#2270</a></td></tr>
+          <tr><th scope="row">Merge grants</th><td>Tied to the exact commit that passed the readiness check, and valid for 15 minutes. A new push needs a new grant.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2258">#2258</a></td></tr>
+          <tr><th scope="row">Deploy grants</th><td>Tied to one manifest directory, cluster context, namespace and deployment, and valid for 30 minutes. The manifests must pass a server dry run first.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/1752">#1752</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2262">#2262</a></td></tr>
+          <tr><th scope="row">Secrets in manifests</th><td>A deploy whose manifests hold a plaintext secret is refused before anything reaches the cluster.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2204">#2204</a></td></tr>
+          <tr><th scope="row">Pull request comments</th><td>Only repository owners, members, collaborators and people you list can ask for a change. Comments from anyone else are recorded but never reach an agent.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2101">#2101</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2193">#2193</a></td></tr>
+          <tr><th scope="row">Webhooks</th><td>GitHub deliveries must carry a valid signature before they can start a workflow.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2266">#2266</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2274">#2274</a></td></tr>
+          <tr><th scope="row">Web console</th><td>Listens on your machine only until you configure login. It refuses requests from other hosts and origins.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2096">#2096</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2226">#2226</a></td></tr>
+          <tr><th scope="row">Job service</th><td>An opt-in HTTP service that runs jobs for other applications. Every job request is authenticated, and a caller sees only the jobs your policy allows. You supply the identity and policy adapters. It has not been tested in a cloud deployment yet.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2888">#2888</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2893">#2893</a></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="register-head" id="isolation">In what isolation</h3>
+      <table class="register" aria-labelledby="isolation">
+        <thead><tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">One worktree per task</th><td>Each task works in its own git worktree on its own branch, away from your checkout.</td><td><a href="https://github.com/miniforge-ai/miniforge/blob/main/docs/quickstart.md">quickstart</a></td></tr>
+          <tr><th scope="row">Filtered environment</th><td>The agent process starts with an allowlist of environment variables. GitHub, AWS and SSH credentials are not on it.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2284">#2284</a></td></tr>
+          <tr><th scope="row">Container limits</th><td>Governed mode gives each task a container with no Linux capabilities, a read-only root filesystem, a non-root user, and caps on memory, CPU and processes. The agent itself is not inside it yet.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2462">#2462</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2221">#2221</a></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="register-head" id="evidence">With what evidence</h3>
+      <table class="register" aria-labelledby="evidence">
+        <thead><tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Run record</th><td>Each run writes its phases, gate results and failures to an event record on your machine.</td><td><a href="https://github.com/miniforge-ai/miniforge/blob/main/specs/normative/N3-event-stream.md">event spec</a></td></tr>
+          <tr><th scope="row">Redaction</th><td>Secrets are removed before an event or a log line is written.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/1842">#1842</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2161">#2161</a></td></tr>
+          <tr><th scope="row">Effect record</th><td>A merge or deploy is written down as proposed before it runs, then updated with the outcome and the grant it used.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/1752">#1752</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2275">#2275</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="in-progress">
+    <div class="frame">
+      <div class="section-head">
+        <h2 id="in-progress-title">In progress</h2>
+        <p>None of these protect a run today.</p>
+      </div>
+      <table class="register" aria-labelledby="in-progress-title">
+        <thead><tr><th scope="col">Control</th><th scope="col">What it will do, and where it stands</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Agent inside the container</th><td>First, governed mode will refuse to start an agent on the host. Then the agent moves into the task container.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2847">#2847</a></td></tr>
+          <tr><th scope="row">Network allowlist</th><td>A list of the only hosts a task container may reach. The draft spec is merged. There is no code yet.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2464">#2464</a></td></tr>
+          <tr><th scope="row">Full stop</th><td>A stop that cannot be undone: it fences the run, revokes its grants and destroys its container. The spec is merged and the code is in review.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2528">#2528</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2861">#2861</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2865">#2865</a></td></tr>
+          <tr><th scope="row">Tamper-evident audit log</th><td>Entries are hash-chained, so a rewritten or missing entry is detected. The interface is merged. The adapter that writes to disk is in review.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2774">#2774</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2799">#2799</a></td></tr>
+          <tr><th scope="row">Signed execution mode</th><td>Whether a run is local or governed becomes part of its signed identity, so a resumed run cannot drop to a weaker mode. The spec is in review. The code is not started.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2859">#2859</a>, <a href="https://github.com/miniforge-ai/miniforge/issues/2848">issue 2848</a></td></tr>
+          <tr><th scope="row">Kubernetes environments</th><td>Agent environments in a cluster. The account that runs them can create pods only in its own namespaces. Merged as opt-in, not yet qualified for production.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2592">#2592</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2672">#2672</a></td></tr>
+          <tr><th scope="row">Grants for pushes and comments</th><td>The grant types are merged. The code that pushes and comments does not use them yet.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2278">#2278</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section seamed" id="limits">
+    <div class="frame">
+      <div class="section-head">
+        <h2>Known limits</h2>
+        <p>Read these before you run Miniforge on code or a cluster that matters.</p>
+      </div>
+      <dl class="terms">
+        <div>
+          <dt>The default mode is not isolated</dt>
+          <dd>Local mode runs the agent on your machine with your user&rsquo;s privileges. The command line says so when a run starts.</dd>
+        </div>
+        <div>
+          <dt>Governed mode is not ready</dt>
+          <dd>The agent still starts on the host, outside the container that governed mode creates. Do not treat governed mode as a sandbox yet.</dd>
+        </div>
+        <div>
+          <dt>The shell deny list can be bypassed</dt>
+          <dd>It matches known commands and paths. It catches mistakes and common attempts, not a determined attacker. An agent with a shell can also read other files outside its worktree.</dd>
+        </div>
+        <div>
+          <dt>Coverage depends on the agent you use</dt>
+          <dd>Claude Code and OpenCode get the per-role tool policy. Cursor gets a coarser allowlist. Codex gets neither and runs in its own sandbox, which keeps writes in the worktree.</dd>
+        </div>
+        <div>
+          <dt>The signing key sits on your machine</dt>
+          <dd>Only your user can read the key file. Any process running as your user can read it too.</dd>
+        </div>
+        <div>
+          <dt>Opening a pull request needs no grant</dt>
+          <dd>Miniforge records the push and the pull request, but no grant is checked first.</dd>
+        </div>
+        <div>
+          <dt>Your own policy packs do not block</dt>
+          <dd>Packs you add to a repository guide the agents. Only the shipped pack can stop a change.</dd>
+        </div>
+        <div>
+          <dt>A person merges</dt>
+          <dd>The pull request monitor does not merge or fix yet. <a class="text-link" href="https://github.com/miniforge-ai/miniforge/issues/2750">Issue 2750</a> tracks it.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section light" id="report">
+    <div class="frame">
+      <div class="section-head">
+        <h2>Report a vulnerability</h2>
+        <p>Email <a class="text-link" href="mailto:security@miniforge.ai">security@miniforge.ai</a> with the impact and the steps to reproduce it. Please do not open a public issue. You should get an acknowledgement within 48 hours.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn ghost" href="https://github.com/miniforge-ai/miniforge/blob/main/SECURITY.md">Read the security policy</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="frame">
+    <div class="title-block">
+      <div class="tb-cell"><span class="k">Project</span><span class="v">miniforge.ai — governance for AI coding agents</span></div>
+      <div class="tb-cell"><span class="k">Rev</span><span class="v">2026.12</span></div>
+      <div class="tb-cell"><span class="k">License</span><span class="v">Apache-2.0</span></div>
+      <div class="tb-cell"><span class="k">Source</span><span class="v"><a href="https://github.com/miniforge-ai/miniforge">github</a></span></div>
+      <div class="tb-cell"><span class="k">Contact</span><span class="v"><a href="mailto:christopher@miniforge.ai">email</a></span></div>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/miniforge">Miniforge</a>
+      <a href="/governance">Governance</a>
+      <a href="/products">Products</a>
+      <a href="/architectures">Architectures</a>
+      <a href="/blog/">Blog</a>
+      <a href="/about">About</a>
+      <a href="/feed.xml">RSS</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    function effective() {
+      return document.documentElement.dataset.theme ||
+        (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    }
+    function label() { btn.textContent = effective() === 'light' ? 'Dark theme' : 'Light theme'; }
+    btn.addEventListener('click', function () {
+      var next = effective() === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem('theme', next);
+      label();
+    });
+    label();
+  })();
+</script>
+</body>
+</html>

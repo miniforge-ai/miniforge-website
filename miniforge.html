@@ -102,11 +102,11 @@
       <dl class="terms">
         <div>
           <dt>The agent tries again</dt>
-          <dd>The change goes back to the implement phase with the errors the gate reported.</dd>
+          <dd>If implement, verify or review fails a gate, the change goes back to the implement phase with the errors the gate reported. If plan or release fails a gate, the run stops.</dd>
         </div>
         <div>
           <dt>Retries are limited</dt>
-          <dd>After three failures of a phase in a row, or five trips back in total, the run stops.</dd>
+          <dd>After three failures of a phase in a row, or five trips back in total, the run stops. It also stops when repeated reviews show no progress.</dd>
         </div>
         <div>
           <dt>You can pick it up</dt>

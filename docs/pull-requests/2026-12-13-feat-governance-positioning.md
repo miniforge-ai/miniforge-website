@@ -60,7 +60,7 @@ hand against a local server:
    row headings and column headings are all present. Safari was not tested.
 6. Claims: every pull request listed as on the main branch is merged, and the
    ones described as open are open. Control descriptions were read against
-   miniforge commit 611477651.
+   miniforge commit bad48b35b.
 
 ## Deployment plan
 

@@ -88,7 +88,7 @@
           <li class="check" data-check="tool" style="--i:0">
             <span class="mark" aria-hidden="true"></span>
             <h3>Tool policy</h3>
-            <p>Each agent role has a list of allowed tools. File access stays inside the task&rsquo;s worktree.</p>
+            <p>Each agent role has a list of allowed tools. File tools stay inside the task&rsquo;s worktree.</p>
             <p class="state" data-check-state data-passed="Passed" data-stopped="Stopped here" data-not-reached="Not reached"></p>
           </li>
           <li class="check" data-check="gates" style="--i:1">
@@ -161,6 +161,7 @@
             <li>Signed grants for merges and deploys</li>
             <li>Secrets blocked in changes and redacted from records</li>
             <li>Pull request comments from outsiders never reach an agent</li>
+            <li>An opt-in job service that authenticates every job request</li>
           </ul>
         </div>
         <div>
@@ -170,7 +171,6 @@
             <li>An allowlist for what that container can reach on the network</li>
             <li>A full stop that fences a run and destroys its container</li>
             <li>An audit log that detects rewritten or missing entries</li>
-            <li>A job service with signed requests and per-tenant access</li>
           </ul>
         </div>
       </div>

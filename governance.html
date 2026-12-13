@@ -69,14 +69,14 @@
     <div class="frame">
       <div class="section-head">
         <h2>On the main branch</h2>
-        <p>Checked on <time datetime="2026-12-13">13 December 2026</time> against commit <a class="text-link" href="https://github.com/miniforge-ai/miniforge/commit/611477651">611477651</a>. Most of these controls are newer than the last versioned release, v2026.04.26.1. To get them, build from main.</p>
+        <p>Checked on <time datetime="2026-12-13">13 December 2026</time> against commit <a class="text-link" href="https://github.com/miniforge-ai/miniforge/commit/bad48b35b">bad48b35b</a>. Most of these controls are newer than the last versioned release, v2026.04.26.1. To get them, build from main.</p>
       </div>
       <h3 class="register-head" id="what-runs">What runs</h3>
       <table class="register" aria-labelledby="what-runs">
         <thead><tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">Source</th></tr></thead>
         <tbody>
           <tr><th scope="row">Tools denied by default</th><td>Each agent role has a list of allowed tools, and everything else is refused. The reviewer has no shell and no way to write files. Covers Claude Code and OpenCode sessions.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2251">#2251</a></td></tr>
-          <tr><th scope="row">Files and credentials</th><td>File tools stay inside the task&rsquo;s worktree. Commands that read credential files, print tokens or contact the network are refused.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2271">#2271</a></td></tr>
+          <tr><th scope="row">Files and credentials</th><td>File tools stay inside the task&rsquo;s worktree. Common commands that read credential files, print tokens or contact the network are refused. Covers Claude Code and OpenCode sessions.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2271">#2271</a></td></tr>
           <tr><th scope="row">Secrets scan</th><td>Runs after every implement phase by default. A workflow can add gates, but it cannot drop this one.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2230">#2230</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2238">#2238</a></td></tr>
           <tr><th scope="row">Your own linters</th><td>The lint gate runs the linters your repository declares in its Miniforge config.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2793">#2793</a></td></tr>
           <tr><th scope="row">Policy rules</th><td>A shipped policy pack is checked after tests and again at review. If the model that judges a rule fails or times out, the check fails.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2249">#2249</a></td></tr>
@@ -95,6 +95,7 @@
           <tr><th scope="row">Pull request comments</th><td>Only repository owners, members, collaborators and people you list can ask for a change. Comments from anyone else are recorded but never reach an agent.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2101">#2101</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2193">#2193</a></td></tr>
           <tr><th scope="row">Webhooks</th><td>GitHub deliveries must carry a valid signature before they can start a workflow.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2266">#2266</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2274">#2274</a></td></tr>
           <tr><th scope="row">Web console</th><td>Listens on your machine only until you configure login. It refuses requests from other hosts and origins.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2096">#2096</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2226">#2226</a></td></tr>
+          <tr><th scope="row">Job service</th><td>An opt-in HTTP service that runs jobs for other applications. Every job request is authenticated, and a caller sees only the jobs your policy allows. You supply the identity and policy adapters. It has not been tested in a cloud deployment yet.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2888">#2888</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2893">#2893</a></td></tr>
         </tbody>
       </table>
 
@@ -130,11 +131,10 @@
         <thead><tr><th scope="col">Control</th><th scope="col">What it will do, and where it stands</th><th scope="col">Source</th></tr></thead>
         <tbody>
           <tr><th scope="row">Agent inside the container</th><td>First, governed mode will refuse to start an agent on the host. Then the agent moves into the task container.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2847">#2847</a></td></tr>
-          <tr><th scope="row">Network allowlist</th><td>A draft spec for what a task container may reach. No code yet.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2464">#2464</a></td></tr>
+          <tr><th scope="row">Network allowlist</th><td>A list of the only hosts a task container may reach. The draft spec is merged. There is no code yet.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2464">#2464</a></td></tr>
           <tr><th scope="row">Full stop</th><td>A stop that cannot be undone: it fences the run, revokes its grants and destroys its container. The spec is merged and the code is in review.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2528">#2528</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2861">#2861</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2865">#2865</a></td></tr>
           <tr><th scope="row">Tamper-evident audit log</th><td>Entries are hash-chained, so a rewritten or missing entry is detected. The interface is merged. The adapter that writes to disk is in review.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2774">#2774</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2799">#2799</a></td></tr>
           <tr><th scope="row">Signed execution mode</th><td>Whether a run is local or governed becomes part of its signed identity, so a resumed run cannot drop to a weaker mode. The spec is in review. The code is not started.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2859">#2859</a>, <a href="https://github.com/miniforge-ai/miniforge/issues/2848">issue 2848</a></td></tr>
-          <tr><th scope="row">Job service</th><td>An HTTP API that accepts signed requests and limits each tenant to its own jobs. The core is merged. Approvals are in review.</td><td><a href="https://github.com/miniforge-ai/miniforge/issues/2508">issue 2508</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2896">#2896</a></td></tr>
           <tr><th scope="row">Kubernetes environments</th><td>Agent environments in a cluster. The account that runs them can create pods only in its own namespaces. Merged as opt-in, not yet qualified for production.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2592">#2592</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2672">#2672</a></td></tr>
           <tr><th scope="row">Grants for pushes and comments</th><td>The grant types are merged. The code that pushes and comments does not use them yet.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2278">#2278</a></td></tr>
         </tbody>
@@ -159,7 +159,7 @@
         </div>
         <div>
           <dt>The shell deny list can be bypassed</dt>
-          <dd>It matches known commands and paths. It catches mistakes and common attempts, not a determined attacker.</dd>
+          <dd>It matches known commands and paths. It catches mistakes and common attempts, not a determined attacker. An agent with a shell can also read other files outside its worktree.</dd>
         </div>
         <div>
           <dt>Coverage depends on the agent you use</dt>

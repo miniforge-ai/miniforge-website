@@ -80,7 +80,7 @@
           <tr><th scope="row">Secrets scan</th><td>Runs after every implement phase by default. A workflow can add gates, but it cannot drop this one.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2230">#2230</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2238">#2238</a></td></tr>
           <tr><th scope="row">Your own linters</th><td>The lint gate runs the linters your repository declares in its Miniforge config.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2793">#2793</a></td></tr>
           <tr><th scope="row">Policy rules</th><td>A shipped policy pack is checked after tests and again at review. If the model that judges a rule fails or times out, the check fails.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2249">#2249</a></td></tr>
-          <tr><th scope="row">No evidence, no pass</th><td>The test, coverage and behavior gates fail when they have nothing to check.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2247">#2247</a></td></tr>
+          <tr><th scope="row">Missing test results</th><td>The test gate fails when no test ran. The one exception is a test runner that reports nothing to test for the change: that passes with a warning.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2247">#2247</a></td></tr>
         </tbody>
       </table>
 

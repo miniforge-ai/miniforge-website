@@ -24,7 +24,15 @@ const policy = Object.fromEntries(
   })
 );
 
-const sourceOf = (url) => (/^(https?:)?\/\//.test(url) ? new URL(url, 'https://miniforge.ai').origin : "'self'");
+// The site answers on several hosts, so only a relative URL is always 'self'.
+const PAGE_ORIGIN = 'https://page.invalid';
+
+function sourceOf(url) {
+  const { origin, protocol } = new URL(url, PAGE_ORIGIN);
+  if (protocol !== 'https:' && protocol !== 'http:') return protocol;
+  return origin === PAGE_ORIGIN ? "'self'" : origin;
+}
+
 const tags = (html, name) => html.match(new RegExp(`<${name}\\b[^>]*>`, 'g')) ?? [];
 const attribute = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
 
@@ -47,6 +55,14 @@ test('every response gets the security headers', () => {
   assert.ok(headers['Referrer-Policy']);
   assert.ok(headers['Permissions-Policy']);
   assert.ok(headers['Strict-Transport-Security']);
+});
+
+test('a URL maps to the source the browser checks', () => {
+  assert.equal(sourceOf('/assets/theme.js'), "'self'");
+  assert.equal(sourceOf('HTTPS://example.org/a.js'), 'https://example.org');
+  assert.equal(sourceOf('//example.org/a.js'), 'https://example.org');
+  assert.equal(sourceOf('data:text/javascript,1'), 'data:');
+  assert.equal(sourceOf('https://miniforge.ai/assets/theme.js'), 'https://miniforge.ai');
 });
 
 test('the policy does not allow inline scripts', () => {

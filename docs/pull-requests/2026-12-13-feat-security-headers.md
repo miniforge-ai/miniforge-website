@@ -51,7 +51,7 @@ scripts or framing.
 
 ## Testing plan
 
-1. `npm test`: 42 tests. Seven deliberate breaks, such as an inline script and
+1. `npm test`: 43 tests. Nine deliberate breaks, such as an inline script and
    an unlisted font host, each failed a test.
 2. Chrome, every page plus a 404, the feed and two diagrams opened directly:
    no policy violations and no console errors.
@@ -67,7 +67,8 @@ scripts or framing.
 8. Headers are present on pages, redirects, 404s, the feed, styles, scripts
    and diagrams.
 
-These ran against `wrangler dev`. Safari and Firefox were not tested.
+2, 3, 5, 6, 7 and 8 passed against `wrangler dev` and against the Cloudflare
+preview of this branch. 4 ran against `wrangler dev` only. Safari and Firefox were not tested.
 
 ## Deployment plan
 

@@ -69,7 +69,7 @@
     <div class="frame">
       <div class="section-head">
         <h2>On the main branch</h2>
-        <p>Checked on <time datetime="2026-12-13">13 December 2026</time> against commit <a class="text-link" href="https://github.com/miniforge-ai/miniforge/commit/bad48b35b">bad48b35b</a>. Most of these controls are newer than the last versioned release, v2026.04.26.1. To get them, build from main.</p>
+        <p>Checked on <time datetime="2026-12-14">14 December 2026</time> against commit <a class="text-link" href="https://github.com/miniforge-ai/miniforge/commit/fd916e382">fd916e382</a>. Most of these controls are newer than the last versioned release, v2026.04.26.1. To get them, build from main.</p>
       </div>
       <h3 class="register-head" id="what-runs">What runs</h3>
       <table class="register" aria-labelledby="what-runs">
@@ -80,7 +80,7 @@
           <tr><th scope="row">Secrets scan</th><td>Runs after every implement phase by default. A workflow can add gates, but it cannot drop this one.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2230">#2230</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2238">#2238</a></td></tr>
           <tr><th scope="row">Your own linters</th><td>The lint gate runs the linters your repository declares in its Miniforge config.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2793">#2793</a></td></tr>
           <tr><th scope="row">Policy rules</th><td>A shipped policy pack is checked after tests and again at review. If the model that judges a rule fails or times out, the check fails.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2249">#2249</a></td></tr>
-          <tr><th scope="row">No evidence, no pass</th><td>The test, coverage and behavior gates fail when they have nothing to check.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2247">#2247</a></td></tr>
+          <tr><th scope="row">Missing test results</th><td>The test gate fails when no test ran. The one exception is a test runner that reports nothing to test for the change: that passes with a warning.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2247">#2247</a></td></tr>
         </tbody>
       </table>
 
@@ -105,6 +105,7 @@
         <tbody>
           <tr><th scope="row">One worktree per task</th><td>Each task works in its own git worktree on its own branch, away from your checkout.</td><td><a href="https://github.com/miniforge-ai/miniforge/blob/main/docs/quickstart.md">quickstart</a></td></tr>
           <tr><th scope="row">Filtered environment</th><td>The agent process starts with an allowlist of environment variables. GitHub, AWS and SSH credentials are not on it.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2284">#2284</a></td></tr>
+          <tr><th scope="row">No governed agent on the host</th><td>A governed run refuses to start an agent&rsquo;s command-line tool outside the task container.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2847">#2847</a></td></tr>
           <tr><th scope="row">Container limits</th><td>Governed mode gives each task a container with no Linux capabilities, a read-only root filesystem, a non-root user, and caps on memory, CPU and processes. The agent itself is not inside it yet.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2462">#2462</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2221">#2221</a></td></tr>
         </tbody>
       </table>
@@ -130,7 +131,7 @@
       <table class="register" aria-labelledby="in-progress-title">
         <thead><tr><th scope="col">Control</th><th scope="col">What it will do, and where it stands</th><th scope="col">Source</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Agent inside the container</th><td>First, governed mode will refuse to start an agent on the host. Then the agent moves into the task container.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2847">#2847</a></td></tr>
+          <tr><th scope="row">Agent inside the container</th><td>Governed mode will start the agent inside the task container. The first step, refusing to start it on the host, is merged.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2847">#2847</a></td></tr>
           <tr><th scope="row">Network allowlist</th><td>A list of the only hosts a task container may reach. The draft spec is merged. There is no code yet.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2464">#2464</a></td></tr>
           <tr><th scope="row">Full stop</th><td>A stop that cannot be undone: it fences the run, revokes its grants and destroys its container. The spec is merged and the code is in review.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2528">#2528</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2861">#2861</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2865">#2865</a></td></tr>
           <tr><th scope="row">Tamper-evident audit log</th><td>Entries are hash-chained, so a rewritten or missing entry is detected. The interface is merged. The adapter that writes to disk is in review.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2774">#2774</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2799">#2799</a></td></tr>
@@ -151,11 +152,11 @@
       <dl class="terms">
         <div>
           <dt>The default mode is not isolated</dt>
-          <dd>Local mode runs the agent on your machine with your user&rsquo;s privileges. The command line says so when a run starts.</dd>
+          <dd>Local mode runs the agent on your machine with your user&rsquo;s privileges. The command line says so when a run starts. When Git cannot create a task&rsquo;s worktree, the run stops. After an unexpected error it logs a warning and works in your own checkout instead.</dd>
         </div>
         <div>
           <dt>Governed mode is not ready</dt>
-          <dd>The agent still starts on the host, outside the container that governed mode creates. Do not treat governed mode as a sandbox yet.</dd>
+          <dd>A governed run cannot finish with an agent&rsquo;s command-line tool yet. Miniforge refuses to start the tool outside the container, and cannot start it inside one yet.</dd>
         </div>
         <div>
           <dt>The shell deny list can be bypassed</dt>

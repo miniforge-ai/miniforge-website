@@ -69,7 +69,7 @@
     <div class="frame">
       <div class="section-head">
         <h2>On the main branch</h2>
-        <p>Checked on <time datetime="2026-12-14">14 December 2026</time> against commit <a class="text-link" href="https://github.com/miniforge-ai/miniforge/commit/fd916e382">fd916e382</a>. Most of these controls are newer than the last versioned release, v2026.04.26.1. To get them, build from main.</p>
+        <p>Checked on <time datetime="2026-12-14">14 December 2026</time> against commit <a class="text-link" href="https://github.com/miniforge-ai/miniforge/commit/722c1b8dc">722c1b8dc</a>. Most of these controls are newer than the last versioned release, v2026.04.26.1. To get them, build from main.</p>
       </div>
       <h3 class="register-head" id="what-runs">What runs</h3>
       <table class="register" aria-labelledby="what-runs">
@@ -80,7 +80,7 @@
           <tr><th scope="row">Secrets scan</th><td>Runs after every implement phase by default. A workflow can add gates, but it cannot drop this one.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2230">#2230</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2238">#2238</a></td></tr>
           <tr><th scope="row">Your own linters</th><td>The lint gate runs the linters your repository declares in its Miniforge config.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2793">#2793</a></td></tr>
           <tr><th scope="row">Policy rules</th><td>A shipped policy pack is checked after tests and again at review. If the model that judges a rule fails or times out, the check fails.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2249">#2249</a></td></tr>
-          <tr><th scope="row">Missing test results</th><td>The test gate fails when no test ran. The one exception is a test runner that reports nothing to test for the change: that passes with a warning.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2247">#2247</a></td></tr>
+          <tr><th scope="row">Missing test results</th><td>The test gate fails when no test ran. The one exception is a test runner that reports nothing to test for the change: that passes with a warning, unless the agent said the work was already done.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2247">#2247</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2826">#2826</a></td></tr>
         </tbody>
       </table>
 
@@ -131,10 +131,10 @@
       <table class="register" aria-labelledby="in-progress-title">
         <thead><tr><th scope="col">Control</th><th scope="col">What it will do, and where it stands</th><th scope="col">Source</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Agent inside the container</th><td>Governed mode will start the agent inside the task container. The first step, refusing to start it on the host, is merged.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2847">#2847</a></td></tr>
+          <tr><th scope="row">Agent inside the container</th><td>Governed mode will start the agent inside the task container. Two steps are merged: refusing to start it on the host, and task images with Claude Code and Codex installed. Nothing starts it inside yet.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2847">#2847</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/3047">#3047</a></td></tr>
           <tr><th scope="row">Network allowlist</th><td>A list of the only hosts a task container may reach. The draft spec is merged. There is no code yet.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2464">#2464</a></td></tr>
           <tr><th scope="row">Full stop</th><td>A stop that cannot be undone: it fences the run, revokes its grants and destroys its container. The spec is merged and the code is in review.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2528">#2528</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2861">#2861</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2865">#2865</a></td></tr>
-          <tr><th scope="row">Tamper-evident audit log</th><td>Entries are hash-chained, so a rewritten or missing entry is detected. The interface is merged. The adapter that writes to disk is in review.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2774">#2774</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2799">#2799</a></td></tr>
+          <tr><th scope="row">Tamper-evident audit log</th><td>Entries are hash-chained, so a rewritten or missing entry is detected. The interface and an adapter that writes to disk are merged. No run uses them yet.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2774">#2774</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2799">#2799</a></td></tr>
           <tr><th scope="row">Signed execution mode</th><td>Whether a run is local or governed becomes part of its signed identity, so a resumed run cannot drop to a weaker mode. The spec is in review. The code is not started.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2859">#2859</a>, <a href="https://github.com/miniforge-ai/miniforge/issues/2848">issue 2848</a></td></tr>
           <tr><th scope="row">Kubernetes environments</th><td>Agent environments in a cluster. The account that runs them can create pods only in its own namespaces. Merged as opt-in, not yet qualified for production.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2592">#2592</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2672">#2672</a></td></tr>
           <tr><th scope="row">Grants for pushes and comments</th><td>The grant types are merged. The code that pushes and comments does not use them yet.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2278">#2278</a></td></tr>
@@ -164,7 +164,7 @@
         </div>
         <div>
           <dt>Coverage depends on the agent you use</dt>
-          <dd>Claude Code and OpenCode get the per-role tool policy. Cursor gets a coarser allowlist. Codex gets neither and runs in its own sandbox, which keeps writes in the worktree.</dd>
+          <dd>Claude Code and OpenCode get the per-role tool policy. Cursor gets a coarser version of it. Codex gets none and runs in its own sandbox, which keeps writes in the worktree.</dd>
         </div>
         <div>
           <dt>The signing key sits on your machine</dt>

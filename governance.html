@@ -105,6 +105,7 @@
         <tbody>
           <tr><th scope="row">One worktree per task</th><td>Each task works in its own git worktree on its own branch, away from your checkout.</td><td><a href="https://github.com/miniforge-ai/miniforge/blob/main/docs/quickstart.md">quickstart</a></td></tr>
           <tr><th scope="row">Filtered environment</th><td>The agent process starts with an allowlist of environment variables. GitHub, AWS and SSH credentials are not on it.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2284">#2284</a></td></tr>
+          <tr><th scope="row">No governed agent on the host</th><td>A governed run refuses to start an agent&rsquo;s command-line tool outside the task container.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2847">#2847</a></td></tr>
           <tr><th scope="row">Container limits</th><td>Governed mode gives each task a container with no Linux capabilities, a read-only root filesystem, a non-root user, and caps on memory, CPU and processes. The agent itself is not inside it yet.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2462">#2462</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2221">#2221</a></td></tr>
         </tbody>
       </table>
@@ -130,7 +131,7 @@
       <table class="register" aria-labelledby="in-progress-title">
         <thead><tr><th scope="col">Control</th><th scope="col">What it will do, and where it stands</th><th scope="col">Source</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Agent inside the container</th><td>First, governed mode will refuse to start an agent on the host. Then the agent moves into the task container.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2847">#2847</a></td></tr>
+          <tr><th scope="row">Agent inside the container</th><td>Governed mode will start the agent inside the task container. The first step, refusing to start it on the host, is merged.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2847">#2847</a></td></tr>
           <tr><th scope="row">Network allowlist</th><td>A list of the only hosts a task container may reach. The draft spec is merged. There is no code yet.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2464">#2464</a></td></tr>
           <tr><th scope="row">Full stop</th><td>A stop that cannot be undone: it fences the run, revokes its grants and destroys its container. The spec is merged and the code is in review.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2528">#2528</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2861">#2861</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2865">#2865</a></td></tr>
           <tr><th scope="row">Tamper-evident audit log</th><td>Entries are hash-chained, so a rewritten or missing entry is detected. The interface is merged. The adapter that writes to disk is in review.</td><td><a href="https://github.com/miniforge-ai/miniforge/pull/2774">#2774</a>, <a href="https://github.com/miniforge-ai/miniforge/pull/2799">#2799</a></td></tr>
@@ -155,7 +156,7 @@
         </div>
         <div>
           <dt>Governed mode is not ready</dt>
-          <dd>The agent still starts on the host, outside the container that governed mode creates. Do not treat governed mode as a sandbox yet.</dd>
+          <dd>A governed run cannot finish with an agent&rsquo;s command-line tool yet. Miniforge refuses to start the tool outside the container, and cannot start it inside one yet.</dd>
         </div>
         <div>
           <dt>The shell deny list can be bypassed</dt>

@@ -51,8 +51,8 @@ scripts or framing.
 
 ## Testing plan
 
-1. `npm test`: 43 tests. Nine deliberate breaks, such as an inline script and
-   an unlisted font host, each failed a test.
+1. `npm test`: 43 tests. Deliberate breaks, such as an inline script, an
+   `onclick` attribute and an unlisted font host, each failed a test.
 2. Chrome, every page plus a 404, the feed and two diagrams opened directly:
    no policy violations and no console errors.
 3. Theme button on four pages: it switches, saves, and survives a reload. The
@@ -68,7 +68,8 @@ scripts or framing.
    and diagrams.
 
 2, 3, 5, 6, 7 and 8 passed against `wrangler dev` and against the Cloudflare
-preview of this branch. 4 ran against `wrangler dev` only. Safari and Firefox were not tested.
+preview of this branch. 4 ran against `wrangler dev` only. Safari and Firefox
+were not tested.
 
 ## Deployment plan
 

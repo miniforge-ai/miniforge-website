@@ -33,14 +33,20 @@ function sourceOf(url) {
   return origin === PAGE_ORIGIN ? "'self'" : origin;
 }
 
-const tags = (html, name) => html.match(new RegExp(`<${name}\\b[^>]*>`, 'g')) ?? [];
-const attribute = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+const tags = (html, name) => html.match(new RegExp(`<${name}\\b[^>]*>`, 'gi')) ?? [];
+const attribute = (tag, name) => tag.match(new RegExp(`\\s${name}\\s*=\\s*["']?([^"'\\s>]*)`, 'i'))?.[1];
+
+const stylesheets = (html) => tags(html, 'link')
+  .filter((tag) => attribute(tag, 'rel') === 'stylesheet')
+  .map((tag) => attribute(tag, 'href'));
 
 const loads = {
   'script-src': (html) => tags(html, 'script').map((tag) => attribute(tag, 'src')),
-  'style-src': (html) => tags(html, 'link')
-    .filter((tag) => attribute(tag, 'rel') === 'stylesheet')
-    .map((tag) => attribute(tag, 'href')),
+  'style-src': stylesheets,
+  // A Google Fonts stylesheet loads its font files from a second host.
+  'font-src': (html) => stylesheets(html)
+    .filter((url) => sourceOf(url) === 'https://fonts.googleapis.com')
+    .map(() => 'https://fonts.gstatic.com'),
   'img-src': (html) => [
     ...tags(html, 'img').map((tag) => attribute(tag, 'src')),
     ...tags(html, 'link').filter((tag) => attribute(tag, 'rel') === 'icon').map((tag) => attribute(tag, 'href')),
@@ -73,12 +79,13 @@ test('the policy does not allow inline scripts', () => {
 for (const { path, html } of pages) {
   test(`${path} loads only what the policy allows`, () => {
     for (const [directive, urlsIn] of Object.entries(loads)) {
+      const allowed = policy[directive] ?? policy['default-src'];
       for (const url of urlsIn(html)) {
         assert.ok(url, `${directive}: inline script`);
-        assert.ok(policy[directive].includes(sourceOf(url)), `${directive} does not allow ${url}`);
+        assert.ok(allowed.includes(sourceOf(url)), `${directive} does not allow ${url}`);
       }
     }
-    assert.doesNotMatch(html, /<[^>]+\son\w+=["']/, 'inline event handler');
+    assert.doesNotMatch(html, /<[^>]+\son\w+\s*=/i, 'inline event handler');
   });
 
   test(`${path} applies the saved theme`, () => {

@@ -142,14 +142,22 @@ not run, or the font does not load. So:
    do not run.
 2. Before loading from a new host, add the host to the policy.
 3. Run `npm test`. It compares every page with the policy.
+4. After a change goes live, open the site in a browser and check the
+   console. Cloudflare adds its Web Analytics beacon to the live pages
+   only, and only when the request accepts HTML. `curl` and the
+   workers.dev preview do not show it.
 
-Two entries are wider than the rest:
+Three entries are wider than the rest:
 
 1. `style-src 'unsafe-inline'`: the ELI9 pages and the diagrams carry
    inline styles, and they are synced from another repo. The home page
    and `mule.html` have a few too.
 2. `img-src data:`: Chrome draws the fold arrows in its view of
    `feed.xml` with `data:` images.
+3. `script-src https://static.cloudflareinsights.com/beacon.min.js/`
+   and `connect-src 'self'`: the Web Analytics beacon, and the
+   `/cdn-cgi/rum` address it reports to. The trailing slash is needed,
+   because the beacon's address continues with a version.
 
 `Strict-Transport-Security` tells a browser to use only HTTPS for this
 host for a year after each visit. It does not set `includeSubDomains`

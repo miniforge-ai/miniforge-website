@@ -24,6 +24,10 @@ const policy = Object.fromEntries(
   })
 );
 
+// Cloudflare adds its Web Analytics beacon to live pages, so no page in the
+// repo loads it. The trailing slash matches the versioned path after it.
+const ANALYTICS_BEACON = 'https://static.cloudflareinsights.com/beacon.min.js/';
+
 // The site answers on several hosts, so only a relative URL is always 'self'.
 const PAGE_ORIGIN = 'https://page.invalid';
 
@@ -71,9 +75,13 @@ test('a URL maps to the source the browser checks', () => {
   assert.equal(sourceOf('https://miniforge.ai/assets/theme.js'), 'https://miniforge.ai');
 });
 
-test('the policy does not allow inline scripts', () => {
+test('scripts come only from the site and the analytics beacon', () => {
   assert.deepEqual(policy['default-src'], ["'none'"]);
-  assert.deepEqual(policy['script-src'], ["'self'"]);
+  assert.deepEqual(policy['script-src'], ["'self'", ANALYTICS_BEACON]);
+});
+
+test('the analytics beacon can report to its own host', () => {
+  assert.deepEqual(policy['connect-src'], ["'self'"]);
 });
 
 for (const { path, html } of pages) {

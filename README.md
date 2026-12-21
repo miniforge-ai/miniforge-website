@@ -66,7 +66,11 @@ about.html               — about + contact
 mule.html                — design specimen page, not linked
 style.css                — the whole design system
 assets/                  — favicon, brand banner, architecture diagram
-                           SVGs, checks.js (home page checks panel)
+                           SVGs, and the scripts: theme.js (applies the
+                           saved theme), theme-toggle.js (theme button),
+                           checks.js (home page checks panel), viewer.js
+                           (diagram viewer)
+_headers                 — security headers, sent with every response
 wrangler.toml            — Cloudflare Workers Static Assets config
 .assetsignore            — keeps sources (posts/, scripts/, node_modules)
                            out of the deployed asset set
@@ -125,8 +129,38 @@ One-time setup:
 Cloudflare's extension stripping serves `/miniforge` from
 `miniforge.html`, `/blog/<slug>` from `blog/<slug>.html`, etc.
 
+## Security headers
+
+Cloudflare reads `_headers` and adds its headers to every response,
+including redirects and the 404 page. The file itself is not served.
+
+The content security policy allows only what the pages load today.
+Anything else is blocked, and the page shows no error: the script does
+not run, or the font does not load. So:
+
+1. Put scripts in `assets/`. Inline scripts and `onclick` attributes
+   do not run.
+2. Before loading from a new host, add the host to the policy.
+3. Run `npm test`. It compares every page with the policy.
+
+Two entries are wider than the rest:
+
+1. `style-src 'unsafe-inline'`: the ELI9 pages and the diagrams carry
+   inline styles, and they are synced from another repo. The home page
+   and `mule.html` have a few too.
+2. `img-src data:`: Chrome draws the fold arrows in its view of
+   `feed.xml` with `data:` images.
+
+`Strict-Transport-Security` tells a browser to use only HTTPS for this
+host for a year after each visit. It does not set `includeSubDomains`
+or `preload`, because those bind every other host under
+`miniforge.ai`. Check all of them before adding either one.
+
 ## Local preview
 
 ```
-python3 -m http.server 8901
+npx wrangler dev
 ```
+
+This applies `_headers` and the extensionless URLs.
+`python3 -m http.server 8901` also serves the pages, without either.

@@ -48,17 +48,11 @@ for (const { repo, src, ext, dest, rename } of sources) {
   mkdirSync(dest, { recursive: true });
   for (const f of files) {
     let content = git(repo, ['show', `origin/main:${f}`]);
-    // Site chrome concern, injected at projection time: story pages
+    // Site chrome concern, added at projection time: story pages
     // already style :root[data-theme], so the site's saved theme
     // choice must be applied before first paint here too.
-    if (ext === '.html' && !content.includes("localStorage.getItem('theme')")) {
-      content = content.replace('</head>', `  <script>
-    (function () {
-      var t = localStorage.getItem('theme');
-      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-    })();
-  </script>
-</head>`);
+    if (ext === '.html') {
+      content = content.replace('</head>', '  <script src="/assets/theme.js"></script>\n</head>');
     }
     const name = rename ? (rename[basename(f)] || basename(f)) : basename(f);
     writeFileSync(join(dest, name), content);

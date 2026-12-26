@@ -1,0 +1,16 @@
+# Dependabot checks once a month for new versions of the GitHub Actions
+# the content-sync workflow uses and of the npm packages in package.json.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3

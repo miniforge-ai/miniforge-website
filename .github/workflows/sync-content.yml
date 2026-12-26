@@ -42,19 +42,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout website
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Generate source-repo read token
         id: app-token
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@v3
         with:
-          app-id: ${{ env.MINIFORGE_CI_BOT_APP_ID }}
+          client-id: ${{ env.MINIFORGE_CI_BOT_APP_ID }}
           private-key: ${{ secrets.MINIFORGE_CI_BOT_KEY }}
           owner: miniforge-ai
           repositories: miniforge
 
       - name: Checkout miniforge
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: miniforge-ai/miniforge
           token: ${{ steps.app-token.outputs.token }}

@@ -11,6 +11,6 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "marked": "^18.4.4"
+    "marked": "^18.4.5"
   }
 }
